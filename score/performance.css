@@ -1255,3 +1255,10 @@ html[data-theme="dark"] .perf-telegram-section .perf-card-sub {
     max-width: 4.5rem;
   }
 }
+
+/* With scripting disabled, the methodology and noscript explanation remain readable. */
+@media (scripting: none) {
+  #perfMeta, #perfTelegramMeta, #perfStats, .perf-table td.loading, .perf-table-section .filters {
+    display: none;
+  }
+}

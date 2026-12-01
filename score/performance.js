@@ -9,8 +9,12 @@
       loading: "Loading…",
       empty: "No data yet. Detections will appear as Score Scan records them.",
       lastUpdate: (when) => `Last update: ${when}.`,
-      sample: (n) => `Sample: ${n} entries.`,
+      sample: (n) => `Sample: ${n} ${n === 1 ? "entry" : "entries"}.`,
       neverUpdated: "No update yet.",
+      unknownUpdate: "Update time unavailable.",
+      subset: (n, total) => `Status counts cover ${n} loaded out of ${total} total.`,
+      retained: (n, total) => `Valid rows shown from the response: ${n}/${total}.`,
+      noValidRows: "No valid rows to display.",
       error: "Could not load data. Check back in a moment.",
       pending: "to come",
       experimentalDetection: "Experimental",
@@ -21,7 +25,7 @@
       researchComplete: "RESEARCH COMPLETE",
       statusUnknown: "—",
       all: "All",
-      filterStatus: (shown, loaded) => `Showing ${shown} of ${loaded} currently loaded detections.`,
+      filterStatus: (shown, loaded) => `Showing ${shown} of ${loaded} currently loaded ${loaded === 1 ? "detection" : "detections"}.`,
       byRegime: "By regime",
       byDirection: "By direction",
       overall: "Overall",
@@ -33,12 +37,12 @@
       no24hData: "Waiting for +24h data",
       primaryHorizonNote: "+24h is the primary public research window. +7d is retained as a secondary research follow-up. These are observations, not validated trading results.",
       statsAwaitingDiversity: "Aggregate breakdowns will appear once enough detections reach +24h.",
-      statsFallback: (n) => `Global statistics are temporarily unavailable. The figures below are calculated from the ${n} detections currently loaded.`,
+      statsFallback: (n) => `Global statistics are temporarily unavailable. The figures below are calculated from the loaded sample (n = ${n}).`,
       statsUnavailableEmpty: "Global statistics are temporarily unavailable. No detections are currently loaded.",
       simNoData: "Waiting for detection data.",
-      simLine: (total, count, ended) => `${total} across ${count} detections · ${ended} completed`,
+      simLine: (total, count, ended) => `${total} across ${count} ${count === 1 ? "detection" : "detections"} · ${ended} completed`,
       simFoot: (active) => `Simulation. 1 USDC allocated per detection, no leverage. ${active} still tracked. Current unrealized value only. Experimental research, not a trading strategy.`,
-      totalGroupTitle: (n) => `Across all ${n} detections`,
+      totalGroupTitle: (n) => `Across ${n} tracked ${n === 1 ? "detection" : "detections"}`,
       totalGroupTitleFallback: "Across all detections",
       medianGroupTitle: "Per detection (median)",
       captureUnavailable: "—",
@@ -46,7 +50,7 @@
       captureFormula: "current value / best move observed",
       simAllTitle: "All tracked detections",
       tgMeta: (n, since, delay) =>
-        `${n} selected detections` +
+        `${n} selected ${n === 1 ? "detection" : "detections"}` +
         (since ? ` \u00b7 public history since ${since}` : "") +
         ` \u00b7 each detection becomes public ${delay}h after it was recorded.`,
       tgSub24: (n) => `${n} ${n === 1 ? "reading" : "readings"} at +24h`,
@@ -64,8 +68,12 @@
       loading: "Chargement…",
       empty: "Aucune donnée pour l'instant. Les détections apparaîtront à mesure que Score Scan les enregistre.",
       lastUpdate: (when) => `Dernière mise à jour : ${when}.`,
-      sample: (n) => `Échantillon : ${n} entrées.`,
+      sample: (n) => `Échantillon : ${n} ${n > 1 ? "entrées" : "entrée"}.`,
       neverUpdated: "Pas encore de mise à jour.",
+      unknownUpdate: "Date de mise à jour indisponible.",
+      subset: (n, total) => `Échantillon chargé pour les compteurs de statut : ${n}/${total}.`,
+      retained: (n, total) => `Lignes valides dans la réponse : ${n}/${total}.`,
+      noValidRows: "Aucune ligne valide à afficher.",
       error: "Impossible de charger les données. Réessayez dans un instant.",
       pending: "à venir",
       experimentalDetection: "Expérimentale",
@@ -76,7 +84,7 @@
       researchComplete: "RECHERCHE TERMINÉE",
       statusUnknown: "—",
       all: "Toutes",
-      filterStatus: (shown, loaded) => `${shown} détections affichées sur ${loaded} actuellement chargées.`,
+      filterStatus: (shown, loaded) => `Détections affichées / chargées : ${shown}/${loaded}.`,
       byRegime: "Par régime",
       byDirection: "Par direction",
       overall: "Ensemble",
@@ -88,12 +96,12 @@
       no24hData: "En attente des données +24h",
       primaryHorizonNote: "+24h est la fenêtre de recherche publique principale. +7j reste un suivi de recherche secondaire. Ces chiffres sont des observations, pas des résultats de trading validés.",
       statsAwaitingDiversity: "Les détails apparaîtront dès qu'assez de détections auront atteint +24h.",
-      statsFallback: (n) => `Les statistiques globales sont temporairement indisponibles. Les chiffres ci-dessous sont calculés à partir des ${n} détections actuellement chargées.`,
+      statsFallback: (n) => `Les statistiques globales sont temporairement indisponibles. Les chiffres ci-dessous sont calculés sur l’échantillon chargé (n = ${n}).`,
       statsUnavailableEmpty: "Les statistiques globales sont temporairement indisponibles. Aucune détection n'est actuellement chargée.",
       simNoData: "En attente des données de détection.",
-      simLine: (total, count, ended) => `${total} sur ${count} détections · ${ended} ${ended > 1 ? "terminées" : "terminée"}`,
-      simFoot: (active) => `Simulation. 1 USDC alloué par détection, sans levier. ${active} encore suivies. Résultat actuel non clôturé. Recherche expérimentale, pas une stratégie de trading.`,
-      totalGroupTitle: (n) => `Sur les ${n} détections`,
+      simLine: (total, count, ended) => `${total} sur ${count} ${count > 1 ? "détections" : "détection"} · ${ended} ${ended > 1 ? "terminées" : "terminée"}`,
+      simFoot: (active) => `Simulation. 1 USDC alloué par détection, sans levier. Suivi en cours : ${active}. Résultat actuel non clôturé. Recherche expérimentale, pas une stratégie de trading.`,
+      totalGroupTitle: (n) => `Sur ${n} ${n > 1 ? "détections" : "détection"}`,
       totalGroupTitleFallback: "Sur l'ensemble des détections",
       medianGroupTitle: "Par détection (médiane)",
       captureUnavailable: "—",
@@ -101,7 +109,7 @@
       captureFormula: "valeur actuelle / meilleur mouvement observé",
       simAllTitle: "Toutes les détections suivies",
       tgMeta: (n, since, delay) =>
-        `${n} d\u00e9tections s\u00e9lectionn\u00e9es` +
+        `${n} ${n > 1 ? "détections sélectionnées" : "détection sélectionnée"}` +
         (since ? ` \u00b7 historique public depuis le ${since}` : "") +
         ` \u00b7 chaque d\u00e9tection devient publique ${delay}h apr\u00e8s son enregistrement.`,
       tgSub24: (n) => `${n} ${n > 1 ? "relev\u00e9s" : "relev\u00e9"} \u00e0 +24h`,
@@ -130,40 +138,77 @@
   // Fetch helpers
   // -------------------------------------------------------------------
   async function fetchJSON(path) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const res = await fetch(API_BASE + path, { headers: { accept: "application/json" } });
+      const res = await fetch(API_BASE + path, { headers: { accept: "application/json" }, signal: controller.signal });
       if (!res.ok) return null;
-      return await res.json();
+      const data = await res.json();
+      return isRecord(data) && data.ok === true ? data : null;
     } catch (_e) {
       return null;
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
   // -------------------------------------------------------------------
   // Formatting
   // -------------------------------------------------------------------
+  function isRecord(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function isCount(value) {
+    return Number.isSafeInteger(value) && value >= 0;
+  }
+
+  function validTimestamp(value) {
+    return Number.isFinite(value) && value > 0 && value <= Date.now();
+  }
+
+  function isPrice(value) {
+    return Number.isFinite(value) && value > 0;
+  }
+
+  function prepareList(data) {
+    if (!data || !Array.isArray(data.items)) return null;
+    const items = data.items.filter(item => isRecord(item) && typeof item.asset === "string" &&
+      item.asset.trim() && typeof item.direction === "string" && /^(long|short)$/i.test(item.direction));
+    return { ...data, items, received: data.items.length };
+  }
+
+  function validAggregate(a) {
+    if (!isRecord(a) || !isCount(a.count) || !isCount(a.sample24h) || !isCount(a.sample7d) ||
+        a.sample24h > a.count || a.sample7d > a.count) return false;
+    return (a.positivePct24h == null || (Number.isFinite(a.positivePct24h) && a.positivePct24h >= 0 && a.positivePct24h <= 100)) &&
+      [a.medianPerf24h, a.medianPerf7d].every(v => v == null || Number.isFinite(v)) &&
+      (a.sample24h > 0 || (a.positivePct24h == null && a.medianPerf24h == null)) &&
+      (a.sample7d > 0 || a.medianPerf7d == null);
+  }
+
   function fmtPct(v, decimals) {
-    if (v === null || v === undefined || !isFinite(v)) return "—";
+    if (!Number.isFinite(v)) return "—";
     const d = decimals === undefined ? 2 : decimals;
     const sign = v > 0 ? "+" : "";
     return sign + Number(v).toFixed(d) + "%";
   }
 
   function fmtUsdc(v, decimals) {
-    if (v === null || v === undefined || !isFinite(v)) return "—";
+    if (!Number.isFinite(v)) return "—";
     const d = decimals === undefined ? 3 : decimals;
     const sign = v > 0 ? "+" : "";
     return sign + Number(v).toFixed(d) + " USDC";
   }
 
   function fmtCapturePct(v, decimals) {
-    if (v === null || v === undefined || !isFinite(v)) return "—";
+    if (!Number.isFinite(v)) return "—";
     const d = decimals === undefined ? 1 : decimals;
     return Number(v).toFixed(d) + "%";
   }
 
   function metricTone(v) {
-    if (v === null || v === undefined || !isFinite(v)) return "";
+    if (!Number.isFinite(v)) return "";
     if (Number(v) > 0) return "perf-pos";
     if (Number(v) < 0) return "perf-neg";
     return "";
@@ -210,7 +255,7 @@
   }
 
   function fmtPrice(v) {
-    if (v === null || v === undefined || !isFinite(v)) return "—";
+    if (!isPrice(v)) return "—";
     const n = Number(v);
     if (n >= 1000) return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
     if (n >= 1) return n.toFixed(2);
@@ -226,8 +271,9 @@
     if (raw === "expired" || raw === "ended") {
       return { label: t.researchComplete, css: "research-complete" };
     }
-    const ts = Number(item && item.ts);
-    if (Number.isFinite(ts) && Date.now() - ts <= 24 * 60 * 60 * 1000) {
+    const ts = item.ts;
+    if (!validTimestamp(ts)) return { label: t.statusUnknown, css: "" };
+    if (Date.now() - ts <= 24 * 60 * 60 * 1000) {
       return { label: t.active24h, css: "active-24h" };
     }
     if (raw === "active") return { label: t.researchTracking, css: "research-tracking" };
@@ -235,7 +281,7 @@
   }
 
   function fmtDate(ts) {
-    if (!ts) return "—";
+    if (!validTimestamp(ts)) return "—";
     const d = new Date(ts);
     if (lang === "fr") {
       const day = d.getDate();
@@ -263,7 +309,7 @@
 
   // Date without the time part, for the "public history since" line.
   function fmtDateOnly(ts) {
-    if (!ts) return null;
+    if (!validTimestamp(ts)) return null;
     const d = new Date(ts);
     if (!Number.isFinite(d.getTime())) return null;
     const month = MONTHS_LONG[lang][d.getMonth()];
@@ -274,14 +320,14 @@
   // Compact day + month, so a reader can match a row against what the channel
   // sent that day. The full timestamp stays available as the cell title.
   function fmtDateCompact(ts) {
-    if (!ts) return "\u2014";
+    if (!validTimestamp(ts)) return "\u2014";
     const d = new Date(ts);
     if (!Number.isFinite(d.getTime())) return "\u2014";
     return `${String(d.getDate()).padStart(2, "0")} ${MONTHS_SHORT[lang][d.getMonth()]}`;
   }
 
   function fmtAge(ts) {
-    if (!ts) return "—";
+    if (!validTimestamp(ts)) return "—";
     const diff = Date.now() - ts;
     const minutes = Math.floor(diff / 60000);
     if (minutes < 1) return lang === "fr" ? "à l'instant" : "just now";
@@ -302,14 +348,16 @@
     const raw = String(item && item.status || "").toLowerCase();
     if (raw === "expired" || raw === "ended") return true;
     const target = MILESTONE_TARGET_MS[key];
-    const ts = Number(item && item.ts);
-    if (!target || !Number.isFinite(ts)) return false;
+    const ts = item.ts;
+    if (!target || !validTimestamp(ts)) return false;
     return Date.now() - ts > target + MILESTONE_MAX_LATE_MS;
   }
 
   function priceAtMilestone(item, key) {
+    if (item.priceAt != null && !isRecord(item.priceAt)) return "—";
     const v = item.priceAt && item.priceAt[key];
     if (v === null || v === undefined) {
+      if (!validTimestamp(item.ts) && !milestoneClosed(item, key)) return "—";
       if (milestoneClosed(item, key)) {
         return `<span class="muted-cell" title="${escapeHtml(t.notCapturedTitle)}">${t.notCaptured}</span>`;
       }
@@ -317,26 +365,16 @@
       return `<span class="muted-cell">${t.pending}</span>`;
     }
 
-    // Calculer la perf entre T0 et milestone
-    const p0 = item.priceAtT0;
-    if (typeof p0 !== "number" || p0 <= 0) return fmtPrice(v);
-
-    const dir = (item.direction || "").toLowerCase();
-    let perf = 0;
-    if (dir === "long")  perf = (v - p0) / p0 * 100;
-    if (dir === "short") perf = (p0 - v) / p0 * 100;
-
+    const perf = perfAtMilestone(item, key);
+    if (!Number.isFinite(perf)) return "—";
     const cls = perf > 0 ? "perf-pos" : (perf < 0 ? "perf-neg" : "");
     return `<span class="${cls}">${fmtPct(perf, 1)}</span>`;
   }
 
   function perfAtMilestone(item, key) {
-    const rawP0 = item && item.priceAtT0;
-    const rawP = item && item.priceAt && item.priceAt[key];
-    if (rawP0 === null || rawP0 === undefined || rawP === null || rawP === undefined) return null;
-    const p0 = Number(rawP0);
-    const p = Number(rawP);
-    if (!Number.isFinite(p0) || p0 <= 0 || !Number.isFinite(p)) return null;
+    const p0 = item.priceAtT0;
+    const p = isRecord(item.priceAt) ? item.priceAt[key] : null;
+    if (!isPrice(p0) || !isPrice(p)) return null;
     const dir = String(item.direction || "").toLowerCase();
     if (dir === "long") return ((p - p0) / p0) * 100;
     if (dir === "short") return ((p0 - p) / p0) * 100;
@@ -361,7 +399,8 @@
   // -------------------------------------------------------------------
   function renderSummary(summary, list) {
     const meta = document.getElementById("perfMeta");
-    if (!summary || !summary.ok) {
+    if (!summary || !isRecord(summary.totals) || !Object.keys(summary.totals).length ||
+        !Object.values(summary.totals).every(isCount)) {
       if (meta) meta.textContent = t.error;
       return;
     }
@@ -374,7 +413,11 @@
     if (exceptionalEl) exceptionalEl.textContent = String(Number(totals.exceptional || 0));
 
     const items = list && list.ok && Array.isArray(list.items) ? list.items : [];
-    const serverStatus = summary.researchStatus || null;
+    const fullSample = Object.values(totals).reduce((sum, n) => sum + n, 0);
+    const status = summary.researchStatus;
+    const statusCounts = isRecord(status) ? [status.active24, status.researchTracking, status.researchComplete] : [];
+    const serverStatus = statusCounts.length && statusCounts.every(isCount) &&
+      statusCounts.reduce((sum, n) => sum + n, 0) <= fullSample ? status : null;
     let active24 = serverStatus ? Number(serverStatus.active24 || 0) : 0;
     let researchTracking = serverStatus ? Number(serverStatus.researchTracking || 0) : 0;
     let researchComplete = serverStatus ? Number(serverStatus.researchComplete || 0) : 0;
@@ -390,17 +433,17 @@
     }
 
     const activeEl = document.querySelector('[data-summary="active24"]');
-    if (activeEl) activeEl.textContent = String(active24);
+    if (activeEl) activeEl.textContent = serverStatus || list ? String(active24) : "—";
     const researchEl = document.querySelector('[data-summary="research"]');
-    if (researchEl) researchEl.textContent = String(researchTracking);
+    if (researchEl) researchEl.textContent = serverStatus || list ? String(researchTracking) : "—";
     const completeEl = document.querySelector('[data-summary="complete"]');
-    if (completeEl) completeEl.textContent = String(researchComplete);
+    if (completeEl) completeEl.textContent = serverStatus || list ? String(researchComplete) : "—";
 
     if (meta) {
-      const when = summary.lastUpdateTs ? fmtDate(summary.lastUpdateTs) : t.neverUpdated;
-      meta.textContent = summary.lastUpdateTs ? t.lastUpdate(when) : t.neverUpdated;
-      const fullSample = Object.values(totals).reduce((sum, value) => sum + Number(value || 0), 0);
+      const ts = summary.lastUpdateTs;
+      meta.textContent = ts == null ? t.neverUpdated : validTimestamp(ts) ? t.lastUpdate(fmtDate(ts)) : t.unknownUpdate;
       if (fullSample) meta.textContent += " " + t.sample(fullSample);
+      if (!serverStatus && list) meta.textContent += " " + t.subset(items.length, fullSample);
     }
   }
 
@@ -416,7 +459,7 @@
     const serverStats = data && data.ok && data.stats ? data.stats : null;
     let sections;
 
-    if (serverStats && serverStats.overall) {
+    if (serverStats && validAggregate(serverStats.overall)) {
       sections = [
         { title: t.overall, groups: [["all", serverStats.overall]] },
         { title: t.byRegime, groups: ["Bull", "Range", "Bear"].map(key => [key, serverStats.byRegime && serverStats.byRegime[key]]) },
@@ -427,7 +470,7 @@
       const items = listFallback && listFallback.ok && Array.isArray(listFallback.items) ? listFallback.items : [];
       if (!items.length) {
         if (note) note.textContent += " " + t.statsUnavailableEmpty;
-        root.textContent = t.empty;
+        root.textContent = !listFallback ? t.error : listFallback.received ? t.noValidRows : t.empty;
         return;
       }
       if (note) note.textContent += " " + t.statsFallback(items.length);
@@ -451,7 +494,7 @@
 
     const html = sections.map(section => {
       const buckets = section.groups
-        .filter(([, agg]) => agg && Number(agg.count || 0) > 0)
+        .filter(([, agg]) => validAggregate(agg) && agg.count > 0)
         .map(([label, agg]) => {
           const count = Number(agg.count || 0);
           const n24 = Number(agg.sample24h || 0);
@@ -489,6 +532,11 @@
     const tbody = document.getElementById("perfTableBody");
     if (!tbody) return;
     const filterStatus = document.getElementById("perfFilterStatus");
+    const quality = document.getElementById("perfListQuality");
+    if (quality) {
+      quality.hidden = !data || data.received === data.items.length;
+      quality.textContent = quality.hidden ? "" : t.retained(data.items.length, data.received);
+    }
 
     if (!data || !data.ok) {
       if (filterStatus) filterStatus.textContent = "";
@@ -496,15 +544,9 @@
       return;
     }
 
-    if (!Array.isArray(data.items)) {
-      if (filterStatus) filterStatus.textContent = "";
-      tbody.innerHTML = `<tr><td colspan="14" class="empty">${t.empty}</td></tr>`;
-      return;
-    }
-
     if (data.items.length === 0) {
       if (filterStatus) filterStatus.textContent = t.filterStatus(0, 0);
-      tbody.innerHTML = `<tr><td colspan="14" class="empty">${t.empty}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="14" class="empty">${data.received ? t.noValidRows : t.empty}</td></tr>`;
       return;
     }
 
@@ -523,7 +565,7 @@
 
     const rows = visibleItems.map(item => {
       const dirClass = (item.direction || "").toLowerCase() === "long" ? "dir-long" : "dir-short";
-      const perf = item.directionalPerfPct;
+      const perf = Number.isFinite(item.directionalPerfPct) ? item.directionalPerfPct : null;
       const type = publicType(item.type);
       const status = publicStatus(item);
       // The live directional performance is provisional while a detection is
@@ -541,7 +583,7 @@
           <td class="col-asset"><strong>${escapeHtml(item.asset || "—")}</strong></td>
           <td class="${dirClass}">${escapeHtml(item.direction || "—")}</td>
           <td>${escapeHtml(item.regime || "—")}</td>
-          <td>${item.score !== null && item.score !== undefined ? Number(item.score).toFixed(1) : "—"}</td>
+          <td>${Number.isFinite(item.score) && item.score >= 0 && item.score <= 10 ? item.score.toFixed(1) : "—"}</td>
           <td>${fmtPrice(item.priceAtT0)}</td>
           <td>${fmtPrice(item.priceCurrent)}</td>
           <td>${priceAtMilestone(item, "+24h")}</td>
@@ -595,32 +637,33 @@
       return;
     }
 
-    const stats = data.stats && data.stats.overall ? data.stats.overall : null;
-    const total = Number.isFinite(Number(data.count)) ? Number(data.count) : 0;
+    const overall = data.stats && data.stats.overall;
+    const aggregate = isRecord(overall) ? { count: data.count, ...overall } : null;
+    const stats = validAggregate(aggregate) && aggregate.count === data.count ? aggregate : null;
+    const total = data.count;
 
     setCard("count", String(total), "");
     setCard("positive24", stats ? fmtCapturePct(stats.positivePct24h, 1) : "\u2014", "");
     setCard("median24", stats ? fmtPct(stats.medianPerf24h, 2) : "\u2014", stats ? metricTone(stats.medianPerf24h) : "");
     setCard("median7", stats ? fmtPct(stats.medianPerf7d, 2) : "\u2014", stats ? metricTone(stats.medianPerf7d) : "");
 
-    const n24 = stats && Number.isFinite(Number(stats.sample24h)) ? Number(stats.sample24h) : 0;
-    const n7 = stats && Number.isFinite(Number(stats.sample7d)) ? Number(stats.sample7d) : 0;
-    setSub("positive24", t.tgSub24(n24));
-    setSub("median24", t.tgSub24(n24));
-    setSub("median7", t.tgSub7(n7));
+    setSub("positive24", stats ? t.tgSub24(stats.sample24h) : "");
+    setSub("median24", stats ? t.tgSub24(stats.sample24h) : "");
+    setSub("median7", stats ? t.tgSub7(stats.sample7d) : "");
 
     if (metaEl) {
       const sinceTs = Date.parse(data.historyStartsAt || "");
       const since = Number.isFinite(sinceTs) ? fmtDateOnly(sinceTs) : null;
-      const delay = Number(data.publicDelayHours);
-      metaEl.textContent = t.tgMeta(total, since, Number.isFinite(delay) ? delay : 24);
+      const delay = data.publicDelayHours;
+      metaEl.textContent = t.tgMeta(total, since, Number.isFinite(delay) && delay > 0 ? delay : 24);
+      if (data.received > data.items.length) metaEl.textContent += " " + t.retained(data.items.length, data.received);
     }
 
     if (!tbody) return;
 
     const items = Array.isArray(data.items) ? data.items : [];
     if (!items.length) {
-      tbody.innerHTML = `<tr><td colspan="${COLS}" class="empty">${t.tgEmpty}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${COLS}" class="empty">${data.received ? t.noValidRows : t.tgEmpty}</td></tr>`;
       return;
     }
 
@@ -638,7 +681,7 @@
     tbody.innerHTML = shown.map(item => {
       const dirClass = String(item.direction || "").toLowerCase() === "long" ? "dir-long" : "dir-short";
       const status = publicStatus(item);
-      const perf = item.directionalPerfPct;
+      const perf = Number.isFinite(item.directionalPerfPct) ? item.directionalPerfPct : null;
       const perfCompleted = status.css === "research-complete";
       const perfClass = perfCompleted
         ? (perf > 0 ? "perf-pos" : (perf < 0 ? "perf-neg" : ""))
@@ -650,7 +693,7 @@
           <td class="col-asset"><strong>${escapeHtml(item.asset || "\u2014")}</strong></td>
           <td class="${dirClass}">${escapeHtml(item.direction || "\u2014")}</td>
           <td>${escapeHtml(item.regime || "\u2014")}</td>
-          <td>${item.score !== null && item.score !== undefined ? Number(item.score).toFixed(1) : "\u2014"}</td>
+          <td>${Number.isFinite(item.score) && item.score >= 0 && item.score <= 10 ? item.score.toFixed(1) : "\u2014"}</td>
           <td>${fmtPrice(item.priceAtT0)}</td>
           <td>${priceAtMilestone(item, "+24h")}</td>
           <td>${priceAtMilestone(item, "+7d")}</td>
@@ -705,8 +748,8 @@
     const sim = data && data.ok ? data.simulation : null;
     const all = sim ? sim.allTracked : null;
 
-    if (!all || !Number.isFinite(Number(all.count)) || all.count === 0 ||
-        all.currentSimulatedValue === null || all.currentSimulatedValue === undefined) {
+    if (!all || !isCount(all.count) || !all.count || !isCount(all.ended) || !isCount(all.active) ||
+        all.ended > all.count || all.active > all.count || !Number.isFinite(all.currentSimulatedValue)) {
       if (valueEl) valueEl.textContent = t.simNoData;
       if (noteEl) noteEl.textContent = "";
       if (totalTitleEl) totalTitleEl.textContent = t.totalGroupTitleFallback;
@@ -728,9 +771,9 @@
     if (maeMedianEl) maeMedianEl.textContent = all.maeMedian !== null && all.maeMedian !== undefined ? fmtUsdc(all.maeMedian, 3) : "—";
 
     // Capture rate: backend returns null when simulated value <= 0
-    const capture = (all.captureRate === null || all.captureRate === undefined) ? null : Number(all.captureRate);
+    const capture = Number.isFinite(all.captureRate) ? all.captureRate : null;
     if (captureEl) captureEl.textContent = capture !== null ? fmtCapturePct(Math.min(999, capture), 1) : t.captureUnavailable;
-    if (captureNoteEl) captureNoteEl.textContent = capture === null ? t.captureBelowEntry : t.captureFormula;
+    if (captureNoteEl) captureNoteEl.textContent = capture === null && all.currentSimulatedValue <= 0 ? t.captureBelowEntry : t.captureFormula;
   }
 
   // -------------------------------------------------------------------
@@ -758,20 +801,38 @@
   // -------------------------------------------------------------------
   // Loaders
   // -------------------------------------------------------------------
-  async function loadAll() {
-    const [summary, stats, list, telegram] = await Promise.all([
-      fetchJSON("/summary"),
-      fetchJSON("/stats"),
-      fetchJSON("/list?limit=200"),
-      fetchJSON("/telegram")
-    ]);
-    cachedList = list;
-    cachedTelegram = telegram;
-    renderSummary(summary, list);
-    renderStats(stats, list);
-    renderSimulation(stats);
-    renderTelegram(telegram);
-    renderList(list);
+  function loadAll() {
+    // undefined means pending; null means that this source is unavailable.
+    let summary, stats, list;
+    function refreshSummary() {
+      if (summary !== undefined) renderSummary(summary, list);
+    }
+    function refreshStats() {
+      if (stats !== undefined && (validAggregate(stats?.stats?.overall) || list !== undefined)) {
+        renderStats(stats, list);
+      }
+    }
+    fetchJSON("/summary").then(data => {
+      summary = data;
+      refreshSummary();
+    });
+    fetchJSON("/stats").then(data => {
+      stats = data;
+      renderSimulation(stats);
+      refreshStats();
+    });
+    fetchJSON("/list?limit=200").then(data => {
+      list = prepareList(data);
+      cachedList = list;
+      renderList(list);
+      refreshSummary();
+      refreshStats();
+    });
+    fetchJSON("/telegram").then(data => {
+      const rows = prepareList(data);
+      cachedTelegram = rows && isCount(rows.count) && rows.count >= rows.received ? rows : null;
+      renderTelegram(cachedTelegram);
+    });
   }
 
   // -------------------------------------------------------------------

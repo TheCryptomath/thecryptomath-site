@@ -22,7 +22,7 @@
         fallbackDesc: 'La lecture du jour arrive ici quand le brief est publié.',
         introDesc: 'Approche les lieux pour explorer l’écosystème The Cryptomath.',
         pages: [
-          ['NEWSLETTER', 'La newsletter', 'Antenne de diffusion des analyses quotidiennes.', '/fr/newsletter/', 'antenna'],
+          ['NEWSLETTER', 'La newsletter', 'La newsletter de The Cryptomath sur les marchés crypto.', '/fr/newsletter/', 'antenna'],
           ['SCORE', 'Score', 'Radar des signaux crypto.', '/fr/score/', 'radar'],
           ['BUILD', 'Build', 'Atelier des projets et expérimentations en cours.', '/fr/build/', 'workshop'],
           ['FRAMEWORK', 'Narrative Framework', 'Observatoire des narratifs avant le marché.', '/fr/narrative-framework/', 'observatory'],
@@ -39,7 +39,7 @@
         fallbackDesc: 'Today’s market read appears here when the brief is live.',
         introDesc: 'Move close to the landmarks to explore The Cryptomath ecosystem.',
         pages: [
-          ['NEWSLETTER', 'Newsletter', 'The broadcast antenna for daily market reads.', '/newsletter', 'antenna'],
+          ['NEWSLETTER', 'Newsletter', 'The Cryptomath’s newsletter on crypto markets.', '/newsletter', 'antenna'],
           ['SCORE', 'Score', 'The radar for crypto signals.', '/score/', 'radar'],
           ['BUILD', 'Build', 'The workshop for current projects and experiments.', '/build', 'workshop'],
           ['FRAMEWORK', 'Narrative Framework', 'The observatory for market narratives.', '/narrative-framework', 'observatory'],

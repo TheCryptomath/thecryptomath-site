@@ -4,7 +4,8 @@
     window.__scoreLoaded = true;
 
     const s = document.createElement("script");
-    s.src = "/score/score.js?v=20261009-audit-scorefix1";
+    s.src = "/score/score.js?v=20261201-score-attribution";
+    s.integrity = "sha384-I6NJboQPT2FlUhpIjiNjU3d0MngiciS/p3E5c0dJz7UdmE8iTAQOuOZ5nVhMK38R";
     s.async = true;
     s.onerror = () => {
       for (const id of ["autoFillBtn", "calcBtn", "resetBtn", "exportBtn", "shareXBtn", "shareTgBtn"]) {

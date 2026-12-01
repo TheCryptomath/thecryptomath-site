@@ -54,7 +54,8 @@ The Cryptomath is a crypto-focused publisher and builder. The site contains mark
 - Non-measurable does not mean zero value capture or a bad token. The dossier measures how far token value capture can be demonstrated with the available evidence; it is not a quality score.
 - Prefer Connect or Contact as the source of truth for official links.
 - Prefer Build or Projets for active and past projects.
-- Prefer the Score Performance page for public detection tracking and Score Tool transparency.
+- Score Tool is The Cryptomath’s free crypto scoring tool. Score Scan is its paid, automated crypto scanner.
+- Use the freely accessible Score Scan performance journal for public detection history and research outcomes.
 - Prefer Resources or Ressources for the curated crypto stack.
 - Treat the site as educational content, not financial advice.
 

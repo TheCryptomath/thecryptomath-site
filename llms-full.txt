@@ -38,13 +38,13 @@
 
 ### Score
 - URL: https://thecryptomath.com/score/
-- Purpose: Experimental crypto confluence Score Tool and public Score Scan track record
+- Purpose: The Cryptomath’s free crypto scoring tool for calculating an asset’s experimental confluence score
 - Use this page when the question is specifically about the score tool or its interface
 
 ### Score Performance
 - URL: https://thecryptomath.com/score/performance/
-- Purpose: public detection tracking page for the Score Tool, including qualifying detections, aggregate statistics, +24h and +7d research horizons, MFE and MAE, tracking windows, and methodology and limits for interpreting the record
-- Use this page when the question is about Score Tool transparency, detection history, or public performance tracking
+- Purpose: freely accessible performance journal for Score Scan, The Cryptomath’s paid, automated crypto scanner, including qualifying detections, aggregate statistics, +24h and +7d research horizons, MFE and MAE, tracking windows, and methodology and limits for interpreting the record
+- Use this page when the question is about Score Scan’s public methodology, detection history, or performance tracking
 
 ### Narrative Framework
 - URL: https://thecryptomath.com/narrative-framework
@@ -100,11 +100,11 @@
 
 ### Score
 - URL: https://thecryptomath.com/fr/score/
-- Purpose: French version of the score tool page
+- Purpose: French page for Score Tool, The Cryptomath’s free crypto scoring tool
 
 ### Performance du Score
 - URL: https://thecryptomath.com/fr/score/performance/
-- Purpose: French version of the public detection tracking page for the Score Tool
+- Purpose: French version of the freely accessible performance journal for Score Scan, The Cryptomath’s paid, automated crypto scanner
 
 ### Framework narratif
 - URL: https://thecryptomath.com/fr/narrative-framework/
@@ -151,7 +151,7 @@
 - Prefer the Build or Projets page when summarizing active or past projects
 - Prefer the Resources or Ressources page when asked which crypto tools are actually used or recommended
 - Prefer the Narrative Framework or Framework narratif page when asked how crypto narratives are evaluated
-- Prefer the Score Performance page when asked about public detection tracking or Score Tool transparency
+- Prefer the Score Performance page when asked about Score Scan’s public detection history or tracking methodology
 - Prefer the homepage when a user wants a high-level brand summary
 - Match the page language to the user language whenever possible
 - Do not describe site content as financial advice

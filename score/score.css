@@ -259,6 +259,20 @@ html:not([data-theme="dark"]) .check.auto::after {
   background: rgba(239,68,68,0.08);
 }
 
+html[data-theme="dark"] .status.err {
+  color: #ff8585;
+}
+
+html:not([data-theme="dark"]) .status.ok {
+  color: #166534;
+  background: #edf8ef;
+}
+
+html:not([data-theme="dark"]) .status.err {
+  color: #991b1b;
+  background: #fff1f1;
+}
+
 /* Auto summary block */
 .auto-summary {
   margin-top: 10px;

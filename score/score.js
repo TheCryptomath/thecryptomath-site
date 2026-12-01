@@ -178,7 +178,7 @@ const state = {
   initialized: false,
   lastResponse: null,
   lastScore: null,
-  lastVerdict: null,
+  revision: 0,
   debounceTimer: null,
   autoSet: new Set(),
   lastDebug: null,
@@ -376,16 +376,36 @@ function resetResultsUI() {
 
   state.lastResponse = null;
   state.lastScore = null;
-  state.lastVerdict = null;
+  $("shareXBtn").disabled = true;
+  $("shareTgBtn").disabled = true;
 }
 
 function showCalculationFailure(message) {
-  const hasPreviousResult = !!state.lastResponse;
-  if (!hasPreviousResult) resetResultsUI();
-  setStatus(message + (hasPreviousResult ? " " + t("previousResultRemains") : ""), "err");
+  resetResultsUI();
+  setStatus(message, "err");
+}
+
+// A revision owns the visible result, foreground command and all work
+// scheduled for these inputs, including responses that ignore cancellation.
+function invalidateResult() {
+  state.revision++;
+  clearTimeout(state.debounceTimer);
+  clearTimeout(state.shadowTimer);
+  for (const channel of Object.values(apiChannels)) {
+    if (channel.controller) channel.controller.abort();
+  }
+  $("calcBtn").disabled = false;
+  $("calcBtn").textContent = t("calculate");
+  $("autoFillBtn").disabled = false;
+  $("autoFillBtn").classList.remove("loading");
+  $("autoFillBtn").textContent = $("mode").value === "Simple" ? t("quickScan") : t("autoFill");
+  resetResultsUI();
+  return state.revision;
 }
 
 function resetAll() {
+  invalidateResult();
+  state.shadowLastResult = null;
   $("asset").value = "";
   $("entry").value = "";
   $("stop").value = "";
@@ -401,7 +421,6 @@ function resetAll() {
 
   resetAutoUI();
   clearSimpleHints();
-  resetResultsUI();
   applyModeUI();
   setStatus(t("ready"), "");
 }
@@ -557,15 +576,10 @@ function computeBlockCounts(autoDetected) {
   const techTrue = countTrue(techVals);
   const psyTrue = countTrue(psyVals);
 
-  const suggestsOK = (trueCount, total) => {
-    if (!total) return false;
-    return trueCount >= Math.ceil(total * 0.6);
-  };
-
   return {
-    macro: { t: macroTrue, n: macroVals.length, ok: suggestsOK(macroTrue, macroVals.length) },
-    tech: { t: techTrue, n: techVals.length, ok: suggestsOK(techTrue, techVals.length) },
-    psy: { t: psyTrue, n: psyVals.length, ok: suggestsOK(psyTrue, psyVals.length) }
+    macro: { t: macroTrue, n: macroVals.length, ok: macroTrue >= 1 },
+    tech: { t: techTrue, n: techVals.length, ok: techTrue >= 2 },
+    psy: { t: psyTrue, n: psyVals.length, ok: psyTrue >= 1 }
   };
 }
 
@@ -590,19 +604,11 @@ function renderSimpleShadowHints(autoDetected) {
 function applyQuickScanToSimple(autoDetected) {
   if (!autoDetected) return { macro: 0, tech: 0, psy: 0, total: 0 };
 
-  const m = autoDetected.macro || {};
-  const tech = autoDetected.technique || {};
-  const p = autoDetected.psycho || {};
-
-  const macroCount = Object.values(m).filter(Boolean).length;
-  const techCount = Object.values(tech).filter(Boolean).length;
-  const psyCount = Object.values(p).filter(Boolean).length;
-
-  setCheckbox("simpleMacro", macroCount >= 1);
-  setCheckbox("simpleTech", techCount >= 2);
-  setCheckbox("simplePsy", psyCount >= 1);
-
-  return { macro: macroCount, tech: techCount, psy: psyCount, total: macroCount + techCount + psyCount };
+  const { macro, tech, psy } = computeBlockCounts(autoDetected);
+  setCheckbox("simpleMacro", macro.ok);
+  setCheckbox("simpleTech", tech.ok);
+  setCheckbox("simplePsy", psy.ok);
+  return { macro: macro.t, tech: tech.t, psy: psy.t, total: macro.t + tech.t + psy.t };
 }
 
 function switchToPro() {
@@ -620,8 +626,6 @@ const apiChannels = {
   autofill: { controller: null, counter: 0 },
   autocalc: { controller: null, counter: 0 }
 };
-
-let requestCounter = 0;
 
 const CLIENT_CACHE_TTL_MS = 60_000;
 const clientCache = new Map();
@@ -655,10 +659,10 @@ function sleep(ms) {
 async function callApi(payload, channel = "calc") {
   const ch = apiChannels[channel] || apiChannels.calc;
   if (ch.controller) ch.controller.abort();
-  ch.controller = new AbortController();
+  const controller = new AbortController();
+  ch.controller = controller;
 
   const requestId = ++ch.counter;
-  requestCounter = requestId;
 
   const key = stableStringify(payload);
   const cached = cacheGet(key);
@@ -667,18 +671,19 @@ async function callApi(payload, channel = "calc") {
   const maxAttempts = 2;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    if (controller.signal.aborted) throw new Error("stale_response");
     const res = await fetch(API_PATH, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-      signal: ch.controller.signal
+      signal: controller.signal
     });
 
-    if (requestId !== ch.counter) throw new Error("stale_response");
-
     const data = await res.json().catch(() => null);
+    if (controller.signal.aborted || requestId !== ch.counter) throw new Error("stale_response");
 
-    if (data && data.ok) {
+    if (res.ok && data && data.ok === true) {
+      if (!hasValidScoreResult(data, payload)) throw new Error("invalid_score_response");
       cacheSet(key, data);
       return data;
     }
@@ -707,11 +712,30 @@ function maxByRegime(regime) {
   return null;
 }
 
-function hasValidScoreResult(data) {
-  const scores = data && data.scores;
-  const verdict = scores && (scores.finalVerdict || scores.baseVerdict);
-  return !!(scores && Number.isFinite(scores.total) &&
-    typeof verdict === "string" && verdict.trim());
+function hasValidScoreResult(data, payload) {
+  const scores = data.scores;
+  if (!scores || !Number.isFinite(scores.total) || scores.total < 0 || scores.total > 10) return false;
+  const verdicts = ["A+", "Speculative", "No trade"];
+  if (!verdicts.includes(scores.finalVerdict || scores.baseVerdict)) return false;
+  for (const verdict of [scores.finalVerdict, scores.baseVerdict]) {
+    if (verdict != null && !verdicts.includes(verdict)) return false;
+  }
+  if (data.usedRegime != null && !maxByRegime(data.usedRegime)) return false;
+  if (data.usedRegime != null && payload.regime !== "Auto" && data.usedRegime !== payload.regime) return false;
+  // Pillar scores follow the server weights, which can exceed the display scale.
+  for (const value of [scores.scoreMacro, scores.scoreTech, scores.scorePsy]) {
+    if (value != null && (!Number.isFinite(value) || value < 0 || value > 10)) return false;
+  }
+  if (![scores.rr, scores.rrMin].every(v => v == null || (Number.isFinite(v) && v >= 0))) return false;
+  if (data.autoDetected != null) {
+    if (typeof data.autoDetected !== "object" || Array.isArray(data.autoDetected)) return false;
+    for (const group of ["macro", "technique", "psycho"]) {
+      const flags = data.autoDetected[group];
+      if (flags != null && (typeof flags !== "object" || Array.isArray(flags) ||
+          !Object.values(flags).every(v => v == null || typeof v === "boolean"))) return false;
+    }
+  }
+  return true;
 }
 
 function renderScores(data, payload) {
@@ -735,25 +759,10 @@ function renderScores(data, payload) {
 
   if (mode !== "Simple") {
     const mx = maxByRegime(usedRegime);
-    const macro = Number(s.scoreMacro || 0);
-    const tech = Number(s.scoreTech || 0);
-    const psy = Number(s.scorePsy || 0);
-
-    if (mx) {
-      $("macroTxt").textContent = macro.toFixed(1) + " / " + mx.macro.toFixed(1);
-      $("techTxt").textContent = tech.toFixed(1) + " / " + mx.tech.toFixed(1);
-      $("psyTxt").textContent = psy.toFixed(1) + " / " + mx.psy.toFixed(1);
-
-      setFill("macroFill", mx.macro ? (macro / mx.macro) * 100 : 0);
-      setFill("techFill", mx.tech ? (tech / mx.tech) * 100 : 0);
-      setFill("psyFill", mx.psy ? (psy / mx.psy) * 100 : 0);
-    } else {
-      $("macroTxt").textContent = macro.toFixed(1) + " / —";
-      $("techTxt").textContent = tech.toFixed(1) + " / —";
-      $("psyTxt").textContent = psy.toFixed(1) + " / —";
-      setFill("macroFill", 0);
-      setFill("techFill", 0);
-      setFill("psyFill", 0);
+    for (const [name, value] of [["macro", s.scoreMacro], ["tech", s.scoreTech], ["psy", s.scorePsy]]) {
+      const limit = mx && mx[name];
+      $(name + "Txt").textContent = value == null ? "–" : value.toFixed(1) + " / " + (limit ? limit.toFixed(1) : "—");
+      setFill(name + "Fill", value != null && limit ? value / limit * 100 : 0);
     }
   }
 
@@ -785,6 +794,8 @@ function renderScores(data, payload) {
   if (cta) cta.style.display = state.lastScore ? "block" : "none";
 
   state.lastResponse = { payload, data };
+  $("shareXBtn").disabled = false;
+  $("shareTgBtn").disabled = false;
 }
 
 function applyModeUI() {
@@ -817,7 +828,7 @@ function applyModeUI() {
 
 function scheduleAutoCalc() {
   if (!state.initialized) return;
-  clearTimeout(state.debounceTimer);
+  invalidateResult();
 
   const asset = normalizeAssetInput($("asset").value);
   const regime = $("regime").value;
@@ -825,7 +836,7 @@ function scheduleAutoCalc() {
   if (!asset && regime === "Auto") {
     setStatus(t("typeAssetAuto"), "");
   } else {
-    setStatus(t("updated"), "");
+    setStatus(t("calculating"), "");
   }
 
   state.debounceTimer = setTimeout(() => {
@@ -852,6 +863,7 @@ function scheduleShadowScan() {
   const direction = $("direction").value;
   const key = asset.toUpperCase() + "|" + regime + "|" + direction;
 
+  if (key !== state.shadowLastKey) clearSimpleHints();
   const now = Date.now();
   if (key === state.shadowLastKey && (now - state.shadowLastAt) < 1200 && state.shadowLastResult) {
     renderSimpleShadowHints(state.shadowLastResult);
@@ -864,6 +876,7 @@ function scheduleShadowScan() {
 }
 
 async function runShadowScan(key) {
+  const revision = state.revision;
   if (!state.initialized) return;
   const asset = normalizeAssetInput($("asset").value);
   if (!asset) return;
@@ -875,6 +888,7 @@ async function runShadowScan(key) {
 
   try {
     const data = await callApi(payload, "shadow");
+    if (revision !== state.revision) return;
     const autoDetected = data.autoDetected || null;
 
     state.shadowLastKey = key;
@@ -883,14 +897,16 @@ async function runShadowScan(key) {
 
     renderSimpleShadowHints(autoDetected);
   } catch (e) {
+    if (revision !== state.revision) return;
     if (e && e.name === "AbortError") return;
     if (e && String(e.message) === "stale_response") return;
     clearSimpleHints();
   }
 }
 
-async function runCalculation(isAuto) {
+async function runCalculation(isAuto, scanRevision) {
   if (!state.initialized) return;
+  const revision = scanRevision ?? (isAuto ? state.revision : invalidateResult());
   const payload = buildPayloadFromState();
 
   if (isAuto) {
@@ -923,19 +939,22 @@ async function runCalculation(isAuto) {
     return;
   }
 
+  setStatus(t("calculating"), "");
   if (!isAuto) {
+    if (scanRevision === undefined) scheduleShadowScan();
     $("calcBtn").textContent = t("calculating");
     $("calcBtn").disabled = true;
   }
 
   try {
     const data = await callApi(payload, isAuto ? "autocalc" : "calc");
-    if (!hasValidScoreResult(data)) throw new Error("invalid_score_response");
+    if (revision !== state.revision || stableStringify(payload) !== stableStringify(buildPayloadFromState())) return;
     renderScores(data, payload);
 
 
     setStatus(isAuto ? t("updated") : t("ok"), "ok");
   } catch (e) {
+    if (revision !== state.revision) return;
     if (e && e.name === "AbortError") return;
     if (e && String(e.message) === "stale_response") return;
 
@@ -961,7 +980,7 @@ async function runCalculation(isAuto) {
     };
     showCalculationFailure(map[code] || t("apiErrorCode", { code }));
   } finally {
-    if (!isAuto) {
+    if (revision === state.revision && !isAuto) {
       $("calcBtn").textContent = t("calculate");
       $("calcBtn").disabled = false;
     }
@@ -970,6 +989,9 @@ async function runCalculation(isAuto) {
 
 async function runAutoFill() {
   if (!state.initialized) return;
+  const revision = invalidateResult();
+  const inputKey = stableStringify(buildPayloadFromState());
+  setStatus(t("calculating"), "");
   const asset = normalizeAssetInput($("asset").value);
   if (!asset) {
     showCalculationFailure(t("typeAssetFirst"));
@@ -992,6 +1014,7 @@ async function runAutoFill() {
       scanPayload.asset = asset;
 
       const data = await callApi(scanPayload, "autofill");
+      if (revision !== state.revision || inputKey !== stableStringify(buildPayloadFromState())) return;
       const autoDetected = data.autoDetected || null;
 
       if (autoDetected) {
@@ -1006,7 +1029,7 @@ async function runAutoFill() {
         setStatus(t("quickScanNoSignal"), "ok");
       }
 
-      await runCalculation(false);
+      await runCalculation(false, revision);
       return;
     }
 
@@ -1018,7 +1041,7 @@ async function runAutoFill() {
     payload.asset = asset;
 
     const data = await callApi(payload, "autofill");
-    if (!hasValidScoreResult(data)) throw new Error("invalid_score_response");
+    if (revision !== state.revision || inputKey !== stableStringify(buildPayloadFromState())) return;
 
     if (data.autoDetected) {
       applyAutoDetectedToUI(data.autoDetected, data.debug || null);
@@ -1029,6 +1052,7 @@ async function runAutoFill() {
     renderScores(data, payloadAfter);
     setStatus(t("ok"), "ok");
   } catch (e) {
+    if (revision !== state.revision) return;
     if (e && e.name === "AbortError") return;
     if (e && String(e.message) === "stale_response") return;
 
@@ -1045,10 +1069,11 @@ async function runAutoFill() {
     };
     showCalculationFailure(map[code] || t("scanFailedCode", { code }));
   } finally {
-    const isSimpleNow = ($("mode").value === "Simple");
-    $("autoFillBtn").textContent = isSimpleNow ? t("quickScan") : t("autoFill");
-    $("autoFillBtn").disabled = false;
-    $("autoFillBtn").classList.remove("loading");
+    if (revision === state.revision) {
+      $("autoFillBtn").textContent = isSimple ? t("quickScan") : t("autoFill");
+      $("autoFillBtn").disabled = false;
+      $("autoFillBtn").classList.remove("loading");
+    }
   }
 }
 
@@ -1071,36 +1096,27 @@ function exportJSON() {
 }
 
 
-function getScoreForShare() {
-  const raw = $("scoreTotal") ? $("scoreTotal").textContent : "";
-  const m = String(raw || "").match(/([0-9]+(?:\.[0-9]+)?)/);
-  if (m) return m[1];
-  if (state.lastScore != null) return String(state.lastScore);
-  return "X";
-}
-
-function getAssetForShare() {
-  const raw = $("asset") ? $("asset").value : "";
-  const a = String(raw || "").trim().toUpperCase().replace(/^\$/, "");
-  const clean = a.replace(/[^A-Z0-9]/g, "");
-  if (!clean) return "";
-  return "$" + clean;
+function shareText() {
+  const result = state.lastResponse;
+  if (!result || stableStringify(result.payload) !== stableStringify(buildPayloadFromState())) return null;
+  const score = result.data.scores.total.toFixed(1);
+  // Only form a cashtag when it represents the complete calculated symbol.
+  const symbol = result.payload.asset;
+  const asset = symbol && /^[A-Z0-9]+$/.test(symbol) ? "$" + symbol : symbol;
+  const headline = asset ? t("shareHeadlineWithAsset", { asset }) : t("shareHeadlineNoAsset");
+  return headline + "\n\n" + t("result", { score }) + "\n\n" + t("tryItFree");
 }
 
 function shareOnX() {
-  const score = getScoreForShare();
-  const asset = getAssetForShare();
-  const headline = asset ? t("shareHeadlineWithAsset", { asset }) : t("shareHeadlineNoAsset");
-  const text = `${headline}\n\n${t("result", { score })}\n\n${t("tryItFree")}`;
+  const text = shareText();
+  if (!text) return;
   const url = "https://thecryptomath.com/score/";
   window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank");
 }
 
 function shareOnTelegram() {
-  const score = getScoreForShare();
-  const asset = getAssetForShare();
-  const headline = asset ? t("shareHeadlineWithAsset", { asset }) : t("shareHeadlineNoAsset");
-  const text = `${headline}\n\n${t("result", { score })}\n\n${t("tryItFree")}`;
+  const text = shareText();
+  if (!text) return;
   const url = "https://thecryptomath.com/score/";
   window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank");
 }
@@ -1193,6 +1209,7 @@ function initScoreTool() {
     bind();
     state.initialized = true;
     setScoreCommandsDisabled(false);
+    resetResultsUI();
     setStatus(t("ready"), "");
   } catch (_) {
     state.initialized = false;
