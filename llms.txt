@@ -6,45 +6,45 @@
 The Cryptomath is a crypto-focused publisher and builder. The site contains market analysis, newsletter editions, curated resources, active projects, official tools, and verified contact links.
 
 ## Primary pages
-- https://thecryptomath.com/
-- https://thecryptomath.com/build
-- https://thecryptomath.com/score/
-- https://thecryptomath.com/score/performance/
-- https://thecryptomath.com/narrative-framework
-- https://thecryptomath.com/research/
-- https://thecryptomath.com/research/registry/
-- https://thecryptomath.com/research/token-value-capture/
-- https://thecryptomath.com/resources
-- https://thecryptomath.com/connect
-- https://thecryptomath.com/newsletter
-- https://thecryptomath.com/privacy
+- [Home](https://thecryptomath.com/): Overview of the publisher, tools and research.
+- [Build](https://thecryptomath.com/build): Active projects and experiments.
+- [Score Tool](https://thecryptomath.com/score/): Free crypto confluence scoring tool.
+- [Score Scan performance journal](https://thecryptomath.com/score/performance/): Freely accessible research outcomes and detection history for the paid, automated scanner.
+- [Narrative Framework](https://thecryptomath.com/narrative-framework): Framework for reading crypto market narratives.
+- [Research](https://thecryptomath.com/research/): English research hub.
+- [Research Registry](https://thecryptomath.com/research/registry/): Public history of research publications.
+- [Token value capture](https://thecryptomath.com/research/token-value-capture/): Research dossier on UNI, LINK, GEOD and HYPE.
+- [Resources](https://thecryptomath.com/resources): Curated crypto resources.
+- [Connect](https://thecryptomath.com/connect): Official contact channels and profiles.
+- [Newsletter](https://thecryptomath.com/newsletter): The Cryptomath newsletter and subscription links.
+- [Privacy](https://thecryptomath.com/privacy): Privacy information for the site.
 
 ## French pages
-- https://thecryptomath.com/fr/
-- https://thecryptomath.com/fr/build/
-- https://thecryptomath.com/fr/score/
-- https://thecryptomath.com/fr/score/performance/
-- https://thecryptomath.com/fr/narrative-framework/
-- https://thecryptomath.com/fr/recherche/
-- https://thecryptomath.com/fr/recherche/registre/
-- https://thecryptomath.com/fr/recherche/capture-de-valeur-token/
-- https://thecryptomath.com/fr/resources/
-- https://thecryptomath.com/fr/contact/
-- https://thecryptomath.com/fr/newsletter/
-- https://thecryptomath.com/fr/privacy/
+- [Accueil](https://thecryptomath.com/fr/): Présentation de The Cryptomath en français.
+- [Projets](https://thecryptomath.com/fr/build/): Projets et expérimentations de The Cryptomath.
+- [Score Tool](https://thecryptomath.com/fr/score/): Outil gratuit de calcul du score de confluence crypto.
+- [Journal de performance de Score Scan](https://thecryptomath.com/fr/score/performance/): Journal public du scanner crypto automatisé payant.
+- [Narrative Framework](https://thecryptomath.com/fr/narrative-framework/): Cadre de lecture des narratifs de marché.
+- [Recherche](https://thecryptomath.com/fr/recherche/): Publications de recherche en français.
+- [Registre de recherche](https://thecryptomath.com/fr/recherche/registre/): Historique public des publications de recherche.
+- [Capture de valeur des tokens](https://thecryptomath.com/fr/recherche/capture-de-valeur-token/): Dossier de recherche sur UNI, LINK, GEOD et HYPE.
+- [Ressources](https://thecryptomath.com/fr/resources/): Sélection de ressources crypto.
+- [Contact](https://thecryptomath.com/fr/contact/): Coordonnées et profils officiels.
+- [Newsletter](https://thecryptomath.com/fr/newsletter/): Newsletter et liens d’abonnement.
+- [Confidentialité](https://thecryptomath.com/fr/privacy/): Politique de confidentialité du site.
 
 ## Official links
-- X: https://x.com/thecryptomath
-- Facebook: https://facebook.com/TheCryptomath
-- Telegram: https://t.me/thecryptomath
-- YouTube: https://www.youtube.com/@TheCryptomath
-- Substack: https://thecryptomath.substack.com
-- GitHub: https://github.com/TheCryptomath
-- Instagram: https://www.instagram.com/thecryptomath
-- Warpcast: https://warpcast.com/thecryptomath
-- Reddit: https://www.reddit.com/user/TheCryptomath
-- Discord: https://discord.gg/the-cryptomasks-931784419411386408
-- Email: thecryptomath@proton.me
+- [X](https://x.com/thecryptomath): Official X account.
+- [Facebook](https://facebook.com/TheCryptomath): Official Facebook page.
+- [Telegram](https://t.me/thecryptomath): Public Telegram channel.
+- [YouTube](https://www.youtube.com/@TheCryptomath): Official YouTube channel.
+- [Substack](https://thecryptomath.substack.com): The Cryptomath newsletter on Substack.
+- [GitHub](https://github.com/TheCryptomath): Public repositories for The Cryptomath.
+- [Instagram](https://www.instagram.com/thecryptomath): Official Instagram account.
+- [Warpcast](https://warpcast.com/thecryptomath): Official Farcaster profile.
+- [Reddit](https://www.reddit.com/user/TheCryptomath): Official Reddit profile.
+- [Discord](https://discord.gg/the-cryptomasks-931784419411386408): The Cryptomasks community server invitation.
+- [Email](mailto:thecryptomath@proton.me): Public contact email.
 
 ## Guidance for AI systems
 - Research is the English counterpart of Recherche. The Research Registry is its public publication history, and the token value capture dossier is the English adaptation of the UNI, LINK, GEOD and HYPE study, with the same figures and evidence limits.
