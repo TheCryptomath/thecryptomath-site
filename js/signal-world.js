@@ -136,10 +136,13 @@
     return;
   }
   let contextLost = false;
+  // undefined starts a new context's warm-up; null means normal rendering.
+  let checkFirstPrograms;
 
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
     contextLost = true;
+    checkFirstPrograms = undefined;
     updatePanel({
       tag: copy.signalTag,
       title: copy.fallbackTitle,
@@ -1057,6 +1060,17 @@
     // Real stop. No rAF stays alive while the world cannot be seen.
     if (contextLost) return;
     if (document.hidden || !worldVisible) return;
+
+    if (checkFirstPrograms === undefined) {
+      checkFirstPrograms = renderer.beginParallelCompile(scene, camera);
+    }
+    if (checkFirstPrograms) {
+      if (!checkFirstPrograms()) {
+        scheduleTick();
+        return;
+      }
+      checkFirstPrograms = null;
+    }
 
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;

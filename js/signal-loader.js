@@ -99,8 +99,8 @@
     started = true;
     wrap.classList.add('is-loading-world');
 
-    loadScript('/js/three.min.js?v=0.128.0')
-      .then(() => loadScript('/js/signal-world.js?v=20261201-newsletter'))
+    loadScript('/js/three.min.js?v=0.128.0-20261203-lot2b')
+      .then(() => loadScript('/js/signal-world.js?v=20261203-lot2b'))
       .then(() => wrap.classList.remove('is-loading-world'))
       .catch(showUnavailable);
   }
