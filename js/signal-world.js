@@ -136,27 +136,32 @@
     return;
   }
   let contextLost = false;
+  const lifetime = new AbortController();
+  const listeners = { signal: lifetime.signal };
+  let firstFramePending = true;
   // undefined starts a new context's warm-up; null means normal rendering.
   let checkFirstPrograms;
 
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
     contextLost = true;
-    checkFirstPrograms = undefined;
+    firstFramePending = true;
+    discardPreparation();
+    startWait();
     updatePanel({
       tag: copy.signalTag,
       title: copy.fallbackTitle,
       desc: copy.fallbackDesc,
       url: lang === 'fr' ? '/fr/newsletter/' : '/newsletter'
     }, true);
-  }, false);
+  }, listeners);
 
   canvas.addEventListener('webglcontextrestored', () => {
     contextLost = false;
     resize();
     applyTheme();
     wake();
-  }, false);
+  }, listeners);
 
   renderer.setPixelRatio(renderedPixelRatio);
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -830,8 +835,8 @@
 
   const keys = {};
   let keyboardActive = false;
-  wrap.addEventListener('mouseenter', () => { keyboardActive = true; });
-  wrap.addEventListener('mouseleave', () => { if (!dragging) keyboardActive = false; });
+  wrap.addEventListener('mouseenter', () => { keyboardActive = true; }, listeners);
+  wrap.addEventListener('mouseleave', () => { if (!dragging) keyboardActive = false; }, listeners);
   const map = {
     fwd: ['KeyW', 'KeyZ', 'ArrowUp'],
     back: ['KeyS', 'ArrowDown'],
@@ -853,11 +858,11 @@
       wake();
       e.preventDefault();
     }
-  }, { passive: false });
+  }, listeners);
 
   window.addEventListener('keyup', (e) => {
     keys[e.code] = false;
-  });
+  }, listeners);
 
   let dragging = false;
   let lastX = 0;
@@ -891,10 +896,10 @@
   canvas.addEventListener('pointerdown', (e) => {
     pointerDown(e.clientX, e.clientY);
     try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  canvas.addEventListener('pointermove', (e) => pointerMove(e.clientX, e.clientY));
-  canvas.addEventListener('pointerup', pointerUp);
-  canvas.addEventListener('pointercancel', pointerUp);
+  }, listeners);
+  canvas.addEventListener('pointermove', (e) => pointerMove(e.clientX, e.clientY), listeners);
+  canvas.addEventListener('pointerup', pointerUp, listeners);
+  canvas.addEventListener('pointercancel', pointerUp, listeners);
 
   function spin(axis, amount) {
     qd.setFromAxisAngle(axis, amount);
@@ -924,7 +929,7 @@
   }
 
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', resize, listeners);
 
   function applyPixelRatioStep(nextStep) {
     pixelRatioStep = Math.max(0, Math.min(PIXEL_RATIO_STEPS.length - 1, nextStep));
@@ -1020,16 +1025,114 @@
   }, true);
 
   let worldVisible = true;
-  let loopScheduled = false;
+  let frameId = null;
+  let visibilityObserver;
+
+  // B's longest measured normal wait was 137 ms. A delayed 1.8 s link still succeeded.
+  const MAX_VISIBLE_WAIT_MS = 3000;
+  let remainingWait = MAX_VISIBLE_WAIT_MS;
+  let deadline = null;
+  let deadlineTimer;
+  let watchingWait = false;
+  let waitObserver;
+
+  function pauseDeadline() {
+    if (deadline === null) return;
+    remainingWait = Math.max(0, deadline - performance.now());
+    deadline = null;
+    clearTimeout(deadlineTimer);
+  }
+
+  function updateWaitVisibility() {
+    if (!watchingWait) return;
+    // The animation's 90 px pre-render margin is outside the visible-time budget.
+    const box = wrap.getBoundingClientRect();
+    if (document.hidden || box.bottom <= 0 || box.top >= window.innerHeight ||
+        box.right <= 0 || box.left >= window.innerWidth || !box.width || !box.height) {
+      pauseDeadline();
+    } else if (deadline === null) {
+      deadline = performance.now() + remainingWait;
+      deadlineTimer = window.setTimeout(onDeadline, Math.ceil(remainingWait));
+      if (!contextLost) scheduleTick();
+    }
+  }
+
+  function onDeadline() {
+    updateWaitVisibility();
+    if (deadline === null) return;
+    const left = deadline - performance.now();
+    if (left > 0) deadlineTimer = window.setTimeout(onDeadline, Math.ceil(left));
+    else showStaticWorld();
+  }
+
+  function startWait() {
+    if (watchingWait) return;
+    watchingWait = true;
+    if ('IntersectionObserver' in window) {
+      waitObserver = new IntersectionObserver(updateWaitVisibility);
+      waitObserver.observe(wrap);
+    } else {
+      window.addEventListener('scroll', updateWaitVisibility, true);
+      window.addEventListener('resize', updateWaitVisibility);
+    }
+    updateWaitVisibility();
+  }
+
+  function finishWait() {
+    if (!watchingWait) return;
+    watchingWait = false;
+    pauseDeadline();
+    remainingWait = MAX_VISIBLE_WAIT_MS;
+    waitObserver?.disconnect();
+    waitObserver = null;
+    window.removeEventListener('scroll', updateWaitVisibility, true);
+    window.removeEventListener('resize', updateWaitVisibility);
+  }
+
+  function discardPreparation() {
+    const pending = checkFirstPrograms;
+    checkFirstPrograms = undefined;
+    pending?.cancel?.();
+  }
+
+  function showStaticWorld() {
+    if (lifetime.signal.aborted) return;
+    lifetime.abort();
+    finishWait();
+    if (frameId !== null) window.cancelAnimationFrame(frameId);
+    frameId = null;
+    themeObserver.disconnect();
+    visibilityObserver?.disconnect();
+    pointerUp();
+    wrap.dispatchEvent(new CustomEvent('signal-world:unavailable'));
+    canvas.remove();
+
+    // Release even without WEBGL_lose_context. Materials own the linked programs.
+    try {
+      discardPreparation();
+      const resources = new Set();
+      scene.traverse(({ geometry, material }) => {
+        if (geometry) resources.add(geometry);
+        for (const mat of [].concat(material || [])) {
+          for (const value of Object.values(mat)) {
+            if (value?.isTexture) resources.add(value);
+          }
+          resources.add(mat);
+        }
+      });
+      for (const resource of resources) resource.dispose();
+    } finally {
+      renderer.dispose();
+      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
+    }
+  }
 
   // v20260704-perf-v2. The render loop now fully stops when the canvas is
   // offscreen, the tab is hidden, or reduced-motion has settled on a frame.
   // wake() restarts it. Triggers are the visibility observer below,
   // visibilitychange, WebGL context restore, pointer down and mapped keys.
   function scheduleTick() {
-    if (loopScheduled) return;
-    loopScheduled = true;
-    window.requestAnimationFrame(tick);
+    if (frameId === null && !lifetime.signal.aborted) frameId = window.requestAnimationFrame(tick);
   }
 
   function wake() {
@@ -1039,7 +1142,7 @@
   }
 
   if ('IntersectionObserver' in window) {
-    const visibilityObserver = new IntersectionObserver((entries) => {
+    visibilityObserver = new IntersectionObserver((entries) => {
       worldVisible = entries.some((entry) => entry.isIntersecting);
       if (worldVisible) wake();
     }, { rootMargin: '90px 0px' });
@@ -1047,29 +1150,44 @@
   }
 
   document.addEventListener('visibilitychange', () => {
+    updateWaitVisibility();
     if (!document.hidden) wake();
-  });
+  }, listeners);
 
   const clock = new THREE.Clock();
   let leanX = 0;
   let leanZ = 0;
 
   function tick() {
-    loopScheduled = false;
+    frameId = null;
 
     // Real stop. No rAF stays alive while the world cannot be seen.
-    if (contextLost) return;
+    if (lifetime.signal.aborted || contextLost) return;
     if (document.hidden || !worldVisible) return;
 
-    if (checkFirstPrograms === undefined) {
-      checkFirstPrograms = renderer.beginParallelCompile(scene, camera);
-    }
-    if (checkFirstPrograms) {
-      if (!checkFirstPrograms()) {
-        scheduleTick();
+    if (checkFirstPrograms !== null) {
+      try {
+        if (watchingWait && deadline !== null && performance.now() >= deadline) {
+          onDeadline();
+          return;
+        }
+        if (checkFirstPrograms === undefined) {
+          checkFirstPrograms = typeof renderer.beginParallelCompile === 'function'
+            ? renderer.beginParallelCompile(scene, camera) : null;
+          if (checkFirstPrograms) startWait();
+        }
+        if (checkFirstPrograms) {
+          if (deadline === null) return;
+          if (!checkFirstPrograms()) {
+            scheduleTick();
+            return;
+          }
+        }
+        checkFirstPrograms = null;
+      } catch {
+        if (!renderer.getContext().isContextLost()) showStaticWorld();
         return;
       }
-      checkFirstPrograms = null;
     }
 
     const dt = Math.min(clock.getDelta(), 0.05);
@@ -1132,7 +1250,19 @@
     if (dust && !reduceMotion) dust.rotation.y += dt * 0.006;
 
     checkNodes(t);
-    renderer.render(scene, camera);
+    if (firstFramePending) {
+      try {
+        renderer.render(scene, camera);
+      } catch {
+        if (!renderer.getContext().isContextLost()) showStaticWorld();
+        return;
+      }
+      if (renderer.getContext().isContextLost()) return;
+      firstFramePending = false;
+      finishWait();
+    } else {
+      renderer.render(scene, camera);
+    }
     markRevealed();
 
     // v20260704-perf-v2. Real reduced-motion. Once inputs settle, one composed

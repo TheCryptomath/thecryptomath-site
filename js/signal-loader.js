@@ -7,13 +7,15 @@
   // existing card background. signal-world.js removes it on its first
   // rendered frame. If the world fails to load it simply stays, keeping the
   // card dressed instead of empty. No global CSS touched.
-  if (!wrap.querySelector('[data-world-poster]')) {
+  function ensurePoster() {
+    if (wrap.querySelector('[data-world-poster]')) return;
     const poster = document.createElement('div');
     poster.setAttribute('data-world-poster', '');
     poster.setAttribute('aria-hidden', 'true');
     poster.className = 'signal-world-poster';
     wrap.appendChild(poster);
   }
+  ensurePoster();
 
   let started = false;
   let unavailable = false;
@@ -42,6 +44,7 @@
   function showUnavailable() {
     if (unavailable) return;
     unavailable = true;
+    ensurePoster();
     wrap.classList.remove('is-loading-world');
     wrap.classList.add('is-world-unavailable');
 
@@ -56,6 +59,8 @@
     if (desc) desc.textContent = fr
       ? 'La carte interactive n’est pas disponible sur cet appareil. Utilisez les liens ci-dessous pour explorer le site.'
       : 'Interactive map unavailable on this device. Use the links below to explore the site.';
+    const restoreFocus = document.activeElement === wrap.querySelector('canvas') ||
+      document.activeElement === worldLink;
     if (worldLink) worldLink.style.display = 'none';
 
     const nav = document.createElement('nav');
@@ -69,6 +74,7 @@
       nav.appendChild(link);
     });
     panel.appendChild(nav);
+    if (restoreFocus) nav.firstElementChild.focus({ preventScroll: true });
   }
 
   wrap.addEventListener('signal-world:unavailable', showUnavailable);
@@ -99,8 +105,8 @@
     started = true;
     wrap.classList.add('is-loading-world');
 
-    loadScript('/js/three.min.js?v=0.128.0-20261203-lot2b')
-      .then(() => loadScript('/js/signal-world.js?v=20261203-lot2b'))
+    loadScript('/js/three.min.js?v=0.128.0-20261203-lot2b1')
+      .then(() => loadScript('/js/signal-world.js?v=20261203-lot2b1'))
       .then(() => wrap.classList.remove('is-loading-world'))
       .catch(showUnavailable);
   }
