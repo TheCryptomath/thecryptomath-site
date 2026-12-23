@@ -106,7 +106,7 @@
     wrap.classList.add('is-loading-world');
 
     loadScript('/js/three.min.js?v=0.128.0-20261203-lot2b1')
-      .then(() => loadScript('/js/signal-world.js?v=20261203-lot2b1'))
+      .then(() => loadScript('/js/signal-world.js?v=20261223-editorial'))
       .then(() => wrap.classList.remove('is-loading-world'))
       .catch(showUnavailable);
   }

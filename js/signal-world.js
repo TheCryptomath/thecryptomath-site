@@ -14,12 +14,12 @@
   const lang = (document.documentElement.lang || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
   const copy = lang === 'fr'
     ? {
-        signalTag: 'Signal du jour',
-        readBrief: 'Lire le brief',
+        signalTag: 'Newsletter crypto',
+        readBrief: 'Lire la newsletter',
         openPage: 'Ouvrir la page',
         source: 'Source',
-        fallbackTitle: 'Le brief du matin, trié et vérifié.',
-        fallbackDesc: 'La lecture du jour arrive ici quand le brief est publié.',
+        fallbackTitle: 'Lecture du Marché Crypto',
+        fallbackDesc: 'Analyses de marché en français et synthèse gratuite.',
         introDesc: 'Approche les lieux pour explorer l’écosystème The Cryptomath.',
         pages: [
           ['NEWSLETTER', 'La newsletter', 'La newsletter de The Cryptomath sur les marchés crypto.', '/fr/newsletter/', 'antenna'],
@@ -31,12 +31,12 @@
         ]
       }
     : {
-        signalTag: 'Daily signal',
-        readBrief: 'Read the brief',
+        signalTag: 'Crypto newsletter',
+        readBrief: 'Read the newsletter',
         openPage: 'Open page',
         source: 'Source',
-        fallbackTitle: 'The morning brief, filtered and verified.',
-        fallbackDesc: 'Today’s market read appears here when the brief is live.',
+        fallbackTitle: 'Lecture du Marché Crypto',
+        fallbackDesc: 'French-language market analysis and a free summary.',
         introDesc: 'Move close to the landmarks to explore The Cryptomath ecosystem.',
         pages: [
           ['NEWSLETTER', 'Newsletter', 'The Cryptomath’s newsletter on crypto markets.', '/newsletter', 'antenna'],
