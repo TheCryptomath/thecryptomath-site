@@ -1,0 +1,19 @@
+.resources .section {padding-block:32px}
+.resources .section:first-child {padding-top:124px}
+.resources .section-header {margin-bottom:20px}
+.resources .project-card {display:flex;flex-direction:column;min-width:0}
+.resources .resource-actions {display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:auto}
+.resources .card-link {color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
+.resources .card-link:hover {text-decoration-thickness:3px}
+.resources .ad {font-weight:600;background:var(--gold-muted);padding:4px 9px;border-radius:6px;font-size:.81rem}
+.resources .note {font-size:.92rem;color:var(--text-secondary);line-height:1.55;margin-top:16px}
+.resources .resource-note {padding:12px 18px;border-left:3px solid var(--accent);background:var(--bg-elevated)}
+.resources .extra a {display:block;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+.resources .resource-nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.resources .resource-nav a {border:1px solid var(--border-hover);border-radius:18px;padding:7px 13px;font-size:.875rem}
+.resources .resource-nav a:hover {border-color:var(--accent)}
+.resources section[id] {scroll-margin-top:76px}
+@media(min-width:901px){
+  .resources .odd article:last-child {grid-column:span 2}
+}
+@media(max-width:900px){.resources .grid-2 {grid-template-columns:minmax(0,1fr)}}

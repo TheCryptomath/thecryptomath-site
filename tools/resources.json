@@ -1,0 +1,504 @@
+{
+  "Score": {
+    "affiliate": false,
+    "urls": [
+      "https://thecryptomath.com/fr/score/"
+    ],
+    "fr": [
+      "Repérer les cryptos dont plusieurs signaux vont dans le même sens.",
+      "Un score aide à trier. Il ne prédit pas un prix."
+    ],
+    "en_urls": [
+      "https://thecryptomath.com/score/"
+    ],
+    "en": [
+      "Spot cryptos where several signals point the same way.",
+      "A score helps you filter. It doesn’t predict a price."
+    ]
+  },
+  "Narrative Framework": {
+    "affiliate": false,
+    "urls": [
+      "https://thecryptomath.com/fr/narrative-framework/"
+    ],
+    "fr": [
+      "Évaluer un narratif avant d’y passer du temps.",
+      "Il fixe une priorité de recherche, pas une décision d’achat."
+    ],
+    "en_urls": [
+      "https://thecryptomath.com/narrative-framework"
+    ],
+    "en": [
+      "Assess a narrative before spending time on it.",
+      "It sets a research priority, not a buy decision."
+    ]
+  },
+  "CoinGecko": {
+    "affiliate": false,
+    "urls": [
+      "https://www.coingecko.com/"
+    ],
+    "fr": [
+      "Consulter les prix, les capitalisations et les volumes.",
+      "Sur les petits tokens, l’offre en circulation et les volumes sont à recouper."
+    ],
+    "en": [
+      "Check prices, market caps and volumes.",
+      "For small tokens, cross-check circulating supply and volume."
+    ]
+  },
+  "TradingView": {
+    "affiliate": true,
+    "urls": [
+      "https://www.tradingview.com/?aff_id=1178547"
+    ],
+    "fr": [
+      "Lire un graphique et poser des alertes, en crypto comme sur les marchés traditionnels.",
+      "La version gratuite est limitée à deux indicateurs par graphique et affiche de la publicité."
+    ],
+    "en": [
+      "Read charts and set alerts, for crypto and traditional markets.",
+      "The free plan is limited to two indicators per chart and shows ads."
+    ]
+  },
+  "CoinGlass": {
+    "affiliate": false,
+    "urls": [
+      "https://www.coinglass.com/"
+    ],
+    "fr": [
+      "Suivre les liquidations, l’open interest et le funding.",
+      "Les zones de liquidation sont des estimations, pas des positions réelles."
+    ],
+    "en": [
+      "Track liquidations, open interest and funding.",
+      "Liquidation zones are estimates, not actual positions."
+    ]
+  },
+  "Farside": {
+    "affiliate": false,
+    "urls": [
+      "https://farside.co.uk/btc/",
+      "https://farside.co.uk/eth/"
+    ],
+    "fr": [
+      "Voir les entrées et sorties quotidiennes des ETF américains.",
+      "Une partie de la demande seulement. On ne sait pas qui achète."
+    ],
+    "en": [
+      "See daily inflows and outflows for US ETFs.",
+      "Only part of total demand. It doesn’t show who is buying."
+    ]
+  },
+  "DEX Screener": {
+    "affiliate": false,
+    "urls": [
+      "https://dexscreener.com/"
+    ],
+    "fr": [
+      "Suivre le prix, la liquidité et les échanges d’un token sur les DEX.",
+      "Un token affiché n’est pas un token vérifié. Les arnaques y apparaissent aussi."
+    ],
+    "en": [
+      "Track a token’s price, liquidity and trades on DEXs.",
+      "A listed token isn’t a vetted token. Scams show up there too."
+    ]
+  },
+  "DefiLlama": {
+    "affiliate": false,
+    "urls": [
+      "https://defillama.com/",
+      "https://defillama.com/unlocks"
+    ],
+    "fr": [
+      "Comparer les protocoles DeFi, leurs revenus et leurs rendements. Son calendrier des unlocks liste les prochains déblocages de tokens.",
+      "La TVL monte aussi quand le prix des tokens monte. Elle ne prouve pas de nouveaux dépôts."
+    ],
+    "en": [
+      "Compare DeFi protocols, their revenue and their yields. Its unlocks calendar lists upcoming token releases.",
+      "TVL also rises when token prices rise. It isn’t proof of new deposits."
+    ]
+  },
+  "Etherscan": {
+    "affiliate": false,
+    "urls": [
+      "https://etherscan.io/"
+    ],
+    "fr": [
+      "Vérifier une transaction, une adresse ou un contrat sur Ethereum.",
+      "Un contrat « vérifié » a un code public. Cela ne veut pas dire qu’il est sûr."
+    ],
+    "en": [
+      "Check a transaction, address or contract on Ethereum.",
+      "A “verified” contract has public code. That doesn’t make it safe."
+    ]
+  },
+  "Mempool.space": {
+    "affiliate": false,
+    "urls": [
+      "https://mempool.space/"
+    ],
+    "fr": [
+      "Suivre une transaction Bitcoin et estimer les frais du moment.",
+      "Bitcoin uniquement."
+    ],
+    "en": [
+      "Follow a Bitcoin transaction and estimate current fees.",
+      "Bitcoin only."
+    ]
+  },
+  "DeBank": {
+    "affiliate": false,
+    "urls": [
+      "https://debank.com/"
+    ],
+    "fr": [
+      "Voir les tokens et positions DeFi d’une adresse au même endroit.",
+      "Pensé pour Ethereum et les réseaux compatibles. Votre adresse y est consultable par tous."
+    ],
+    "en": [
+      "See an address’s tokens and DeFi positions in one place.",
+      "Built for Ethereum and compatible networks. Anyone can look up your address there."
+    ]
+  },
+  "Rabby": {
+    "affiliate": false,
+    "urls": [
+      "https://rabby.io/"
+    ],
+    "fr": [
+      "Signer des transactions avec une vérification avant validation.",
+      "Ethereum et réseaux compatibles uniquement. Ni Bitcoin, ni Solana."
+    ],
+    "en": [
+      "Sign transactions with a check before you approve.",
+      "Ethereum and compatible networks only. No Bitcoin, no Solana."
+    ]
+  },
+  "Ledger": {
+    "affiliate": true,
+    "urls": [
+      "https://shop.ledger.com/fr?r=a6f3e839013c"
+    ],
+    "fr": [
+      "Garder ses clés hors ligne sur un appareil dédié.",
+      "Une partie de son code n’est pas publique. Un prestataire a laissé fuiter des données clients en janvier 2026."
+    ],
+    "en_urls": [
+      "https://shop.ledger.com/?r=a6f3e839013c"
+    ],
+    "en": [
+      "Keep your keys offline on a dedicated device.",
+      "Part of its code isn’t public. A vendor leaked customer data in January 2026."
+    ]
+  },
+  "Revoke.cash": {
+    "affiliate": false,
+    "urls": [
+      "https://revoke.cash/"
+    ],
+    "fr": [
+      "Voir et retirer les autorisations données à des contrats.",
+      "Retirer une autorisation coûte des frais de réseau. Les fonds déjà volés ne reviennent pas."
+    ],
+    "en": [
+      "See and remove the permissions you gave to contracts.",
+      "Removing a permission costs network fees. It won’t bring back stolen funds."
+    ]
+  },
+  "Chainabuse": {
+    "affiliate": false,
+    "urls": [
+      "https://chainabuse.com/"
+    ],
+    "fr": [
+      "Chercher si une adresse ou un site a déjà été signalé comme frauduleux.",
+      "Les signalements ne sont pas tous vérifiés. L’absence de signalement ne prouve rien."
+    ],
+    "en": [
+      "Check whether an address or website has been reported as a scam.",
+      "Not every report is verified. No report doesn’t mean it’s safe."
+    ]
+  },
+  "ether.fi Cash": {
+    "affiliate": true,
+    "urls": [
+      "https://www.ether.fi/@21"
+    ],
+    "fr": [
+      "Payer par carte avec ses cryptos. C’est ma carte principale au quotidien.",
+      "En mode Borrow, vous empruntez contre vos actifs, avec des intérêts et un risque de liquidation."
+    ],
+    "en": [
+      "Spend crypto using a payment card. It’s my primary card for everyday purchases.",
+      "In Borrow Mode, you borrow against your assets, with interest and liquidation risk."
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=6QkkrwEf5QQ"
+  },
+  "Bitrefill": {
+    "affiliate": false,
+    "urls": [
+      "https://www.bitrefill.com/"
+    ],
+    "fr": [
+      "Acheter des cartes cadeaux, des recharges téléphoniques et des eSIM avec ses cryptos.",
+      "Une carte cadeau livrée ne se rembourse généralement pas. Des données clients ont été consultées lors d’un piratage en mars 2026."
+    ],
+    "en": [
+      "Buy gift cards, phone top-ups and eSIMs with crypto.",
+      "Delivered gift cards generally can’t be refunded. Customer data was accessed in a March 2026 hack."
+    ]
+  },
+  "Relay": {
+    "affiliate": false,
+    "urls": [
+      "https://relay.link/bridge"
+    ],
+    "fr": [
+      "Transférer des cryptos d’une blockchain à une autre.",
+      "Un bridge ajoute un intermédiaire et un risque. Testez avec un petit montant."
+    ],
+    "en": [
+      "Move crypto from one blockchain to another.",
+      "A bridge adds a middleman and a risk. Test with a small amount."
+    ]
+  },
+  "Hyperliquid": {
+    "affiliate": true,
+    "urls": [
+      "https://app.hyperliquid.xyz/join/THECRYPTOMATH"
+    ],
+    "fr": [
+      "Trader des contrats perpétuels on-chain. Réservé aux profils avancés.",
+      "L’effet de levier peut entraîner une liquidation et la perte de toute votre marge. Selon ses propres conditions d’utilisation, la plateforme n’est agréée par aucune autorité."
+    ],
+    "en": [
+      "Trade perpetual contracts onchain. For advanced users only.",
+      "Leverage can lead to liquidation and the loss of your entire margin. By its own terms of use, the platform isn’t licensed by any authority."
+    ]
+  },
+  "fr": {
+    "title": "Ressources crypto, 17 outils classés par usage | The Cryptomath",
+    "description": "17 outils pour analyser, protéger et utiliser ses cryptos. Pour chacun, son utilité et sa principale limite. Les liens rémunérés sont signalés.",
+    "intro": "17 outils pour analyser, sécuriser et utiliser ses cryptos. Pour chacun, son utilité et sa principale limite.",
+    "date": "Mis à jour le 26 décembre 2026",
+    "risk": "Les cryptos sont volatiles et vous pouvez perdre tout votre capital. Cette page informe, elle ne donne pas de conseil en investissement.",
+    "sections": [
+      {
+        "name": "Mes outils",
+        "tools": [
+          "Score",
+          "Narrative Framework"
+        ]
+      },
+      {
+        "name": "Lire le marché",
+        "tools": [
+          "CoinGecko",
+          "TradingView",
+          "CoinGlass",
+          "Farside",
+          "DEX Screener"
+        ]
+      },
+      {
+        "name": "Explorer la blockchain",
+        "tools": [
+          "DefiLlama",
+          "Etherscan",
+          "Mempool.space",
+          "DeBank"
+        ]
+      },
+      {
+        "name": "Protéger ses cryptos",
+        "tools": [
+          "Rabby",
+          "Ledger",
+          "Revoke.cash",
+          "Chainabuse"
+        ]
+      },
+      {
+        "name": "Utiliser ses cryptos",
+        "tools": [
+          "ether.fi Cash",
+          "Bitrefill",
+          "Relay",
+          "Hyperliquid"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Comment ces outils sont-ils choisis ?",
+        "Les outils sont sélectionnés selon leur utilité, leurs fonctionnalités, leurs coûts et leurs limites. L’existence d’un programme d’affiliation peut également entrer en compte dans cette sélection. Les liens rémunérés sont systématiquement identifiés."
+      ],
+      [
+        "Les utilisez-vous tous ?",
+        "Non. J’utilise ether.fi comme carte principale. Les autres outils sont sélectionnés pour leur utilité."
+      ],
+      [
+        "Gagnez-vous de l’argent avec cette page ?",
+        "Je peux toucher une commission si vous utilisez un lien marqué « Publicité · Lien affilié »."
+      ],
+      [
+        "Je débute, par où commencer ?",
+        "Par la sécurité. Apprenez à reconnaître un site officiel et à protéger votre phrase de récupération avant d’acheter. Ne la donnez à personne, même à un support client. Commencez ensuite avec une somme que vous pouvez perdre."
+      ],
+      [
+        "Comment savoir si une plateforme est autorisée ?",
+        "Cherchez le nom de la société, pas seulement celui de la marque, sur la liste blanche de l’AMF et dans le registre de l’ESMA. Si vous ne la trouvez dans aucun des deux, ne déposez rien avant d’avoir compris pourquoi."
+      ],
+      [
+        "La page est-elle mise à jour ?",
+        "Oui, quand un outil change, ferme ou ne mérite plus sa place. La date en haut de page indique la dernière révision."
+      ]
+    ],
+    "tax": "En France, payer un achat avec ses cryptos peut être une cession imposable. Gardez la date et la valeur en euros de chaque paiement.",
+    "end": [
+      "Suivre le marché sans le bruit",
+      "La newsletter Lecture du Marché Crypto explique ce qui bouge et ce que j’en pense."
+    ],
+    "extras": [
+      {
+        "name": "Vérifier une plateforme",
+        "links": [
+          [
+            "Listes blanches de l’AMF, pour la France.",
+            "https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-blanches"
+          ],
+          [
+            "Registre MiCA de l’ESMA, pour l’Union européenne. Ce sont des fichiers à télécharger.",
+            "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica"
+          ]
+        ]
+      },
+      {
+        "name": "Pour aller plus loin",
+        "links": [
+          [
+            "35 outils gratuits à garder sous la main, le hors-série de la newsletter.",
+            "https://thecryptomath.substack.com/p/35-outils-gratuits-a-garder-sous"
+          ],
+          [
+            "La newsletter, pour suivre le marché crypto en français.",
+            "https://thecryptomath.com/fr/newsletter/"
+          ]
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Crypto resources, 17 tools sorted by use | The Cryptomath",
+    "description": "17 tools to analyse, protect and use your crypto. What each one does well and where it falls short. Paid links are labelled.",
+    "intro": "17 tools to analyse, secure and use your crypto. For each one, what it’s for and its main limit.",
+    "date": "Updated December 26, 2026",
+    "risk": "Crypto is volatile and you can lose all your capital. This page is information, not investment advice.",
+    "sections": [
+      {
+        "name": "My tools",
+        "tools": [
+          "Score",
+          "Narrative Framework"
+        ]
+      },
+      {
+        "name": "Read the market",
+        "tools": [
+          "CoinGecko",
+          "TradingView",
+          "CoinGlass",
+          "Farside",
+          "DEX Screener"
+        ]
+      },
+      {
+        "name": "Explore the blockchain",
+        "tools": [
+          "DefiLlama",
+          "Etherscan",
+          "Mempool.space",
+          "DeBank"
+        ]
+      },
+      {
+        "name": "Protect your crypto",
+        "tools": [
+          "Rabby",
+          "Ledger",
+          "Revoke.cash",
+          "Chainabuse"
+        ]
+      },
+      {
+        "name": "Use your crypto",
+        "tools": [
+          "ether.fi Cash",
+          "Bitrefill",
+          "Relay",
+          "Hyperliquid"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "How are these tools chosen?",
+        "Tools are selected for their usefulness, features, costs and limits. An existing affiliate programme can also play a part in the selection. Paid links are always labelled."
+      ],
+      [
+        "Do you use all of them?",
+        "No. I use ether.fi as my primary card. The other tools are here for the needs they address."
+      ],
+      [
+        "Do you earn money from this page?",
+        "I may earn a commission if you use a link marked “Advertising · Affiliate link”."
+      ],
+      [
+        "I’m new to crypto. Where do I start?",
+        "With security. Learn to recognise an official site and protect your recovery phrase before you buy. Never share it, not even with customer support. Then start with an amount you can afford to lose."
+      ],
+      [
+        "How do I know if a platform is authorised?",
+        "Search for the company name, not just the brand, in the ESMA register and, for France, on the AMF whitelist. If it appears in neither, don’t deposit anything until you understand why."
+      ],
+      [
+        "Is this page updated?",
+        "Yes, when a tool changes, shuts down or no longer deserves its place. The date at the top shows the last review."
+      ]
+    ],
+    "tax": "Paying with crypto can be a taxable event, including in France. Keep the date and value of each payment.",
+    "end": [
+      "Follow the market without the noise",
+      "The newsletter explains what is moving and what I make of it. It is written in French."
+    ],
+    "extras": [
+      {
+        "name": "Check a platform",
+        "links": [
+          [
+            "ESMA’s MiCA register, for the European Union. The lists are files to download.",
+            "https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica"
+          ],
+          [
+            "AMF whitelists, for France. In French.",
+            "https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-blanches"
+          ]
+        ]
+      },
+      {
+        "name": "Go further",
+        "links": [
+          [
+            "35 free tools worth keeping, a special edition of my newsletter. In French.",
+            "https://thecryptomath.substack.com/p/35-outils-gratuits-a-garder-sous"
+          ],
+          [
+            "The newsletter, in French.",
+            "https://thecryptomath.com/newsletter"
+          ]
+        ]
+      }
+    ]
+  }
+}
