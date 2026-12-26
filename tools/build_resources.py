@@ -18,8 +18,10 @@ def build(lang, filename):
     html = html.replace(re.search(r'<meta content="([^"]*)" name="description"', html)[1], esc(desc))
     if '/css/resources.css' not in html:
         html = html.replace('</head>', '<link href="/css/resources.css" rel="stylesheet"/>\n<script defer src="/js/resources.js"></script>\n</head>')
-    for asset, version in (('/css/resources.css', '20261226-1'), ('/js/resources.js', '20261226-1')):
+    for asset, version in (('/css/resources.css', '20261226-1'), ('/js/resources.js', '20261226-2')):
         html = re.sub(re.escape(asset) + r'(?:\?v=[\w.-]+)?(?=")', asset + '?v=' + version, html)
+    if 'name="referrer"' not in html:
+        html = html.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>\n<meta name="referrer" content="strict-origin"/>')
     sections = cfg['sections']
     ids = ['tools','market','explore','protect','use']
     label = 'Publicité · Lien affilié' if fr else 'Advertising · Affiliate link'
@@ -56,10 +58,15 @@ def build(lang, filename):
                 dests.append(('Voir le tutoriel' if fr else 'Watch tutorial',tool['tutorial']))
             for i,(caption,url) in enumerate(dests):
                 assert url.startswith('https://')
+                action = 'open'
+                if name == 'Farside':
+                    action = ('bitcoin', 'ethereum')[i]
+                elif i:
+                    action = 'tutorial' if url == tool.get('tutorial') else 'unlocks'
                 ad = i == 0 and tool['affiliate']
                 rel = 'sponsored nofollow noopener' if ad else 'noopener noreferrer'
                 hint = f'{caption} · {name}' + (' · '+label if ad else '')
-                links.append(f'<a class="card-link" data-resource="{esc(name)}" aria-label="{esc(hint)}" href="{esc(url)}" target="_blank" rel="{rel}">{caption}</a>')
+                links.append(f'<a class="card-link" data-resource="{esc(name)}" data-action="{action}" aria-label="{esc(hint)}" href="{esc(url)}" target="_blank" rel="{rel}">{caption}</a>')
                 if ad:
                     links.append(f'<span class="ad">{label}</span>')
             tag = 'Limite' if fr else 'Limit'
