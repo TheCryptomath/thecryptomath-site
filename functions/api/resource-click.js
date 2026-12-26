@@ -40,7 +40,8 @@ export async function onRequest({request, env}) {
   const {tool, language, affiliate, action} = body;
   if (!['fr','en'].includes(language) || typeof affiliate !== 'boolean' ||
       actions.get(tool)?.get(action) !== affiliate) return reply(400);
-  const channel = channels.has(body.channel) ? body.channel : 'autre';
+  const source = typeof body.channel === 'string' ? body.channel.toLowerCase() : '';
+  const channel = channels.has(source) ? source : 'autre';
   const date = new Date().toISOString().slice(0, 10);
   if (!env.RESOURCE_CLICKS) return reply(503);
   try {

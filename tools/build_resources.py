@@ -18,7 +18,7 @@ def build(lang, filename):
     html = html.replace(re.search(r'<meta content="([^"]*)" name="description"', html)[1], esc(desc))
     if '/css/resources.css' not in html:
         html = html.replace('</head>', '<link href="/css/resources.css" rel="stylesheet"/>\n<script defer src="/js/resources.js"></script>\n</head>')
-    for asset, version in (('/css/resources.css', '20261226-1'), ('/js/resources.js', '20261226-2')):
+    for asset, version in (('/css/resources.css', '20261226-1'), ('/js/resources.js', '20261226-3')):
         html = re.sub(re.escape(asset) + r'(?:\?v=[\w.-]+)?(?=")', asset + '?v=' + version, html)
     if 'name="referrer"' not in html:
         html = html.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>\n<meta name="referrer" content="strict-origin"/>')
