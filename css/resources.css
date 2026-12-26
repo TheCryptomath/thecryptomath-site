@@ -17,3 +17,22 @@
   .resources .odd article:last-child {grid-column:span 2}
 }
 @media(max-width:900px){.resources .grid-2 {grid-template-columns:minmax(0,1fr)}}
+
+/* Only loaded on the resource pages. Match the menu breakpoints in styles.css. */
+@media (max-width:1180px) {
+  .topbar .mobile-toggle {align-items:center;justify-content:center}
+}
+@media (max-width:900px), (pointer:coarse) {
+  .resources .resource-actions .card-link {
+    min-height:44px;
+    min-width:44px;
+    padding:8px 14px;
+    border:1px solid var(--border-hover);
+    border-radius:var(--radius-md);
+    background:var(--bg-elevated);
+    text-decoration:none;
+    justify-content:center;
+  }
+  .resources .resource-actions .card-link::after {color:var(--accent-bright)}
+  .resources .resource-actions .card-link:hover {border-color:var(--accent)}
+}

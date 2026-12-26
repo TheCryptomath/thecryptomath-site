@@ -41,7 +41,10 @@ def build(lang, filename):
             tool = data[name]
             urls = tool.get(lang+'_urls', tool['urls'])
             if key != 'tools':
-                items.append({'@type':'ListItem','position':len(items)+1,'name':name,'url':urls[0]})
+                official = tool.get(lang+'_official_url') or tool.get('official_url')
+                if tool['affiliate'] and not official:
+                    raise ValueError(f'Missing official URL for {name}')
+                items.append({'@type':'ListItem','position':len(items)+1,'name':name,'url':official or urls[0]})
             desc1, limit = map(esc, tool[lang])
             text = 'Ouvrir' if fr else 'Open'
             labels = ['Bitcoin','Ethereum'] if name == 'Farside' else [text,'Calendrier des déblocages' if fr else 'Unlocks']
@@ -52,7 +55,7 @@ def build(lang, filename):
             for i,(caption,url) in enumerate(dests):
                 assert url.startswith('https://')
                 ad = i == 0 and tool['affiliate']
-                rel = 'sponsored nofollow noopener noreferrer' if ad else 'noopener noreferrer'
+                rel = 'sponsored nofollow noopener' if ad else 'noopener noreferrer'
                 hint = f'{caption} · {name}' + (' · '+label if ad else '')
                 links.append(f'<a class="card-link" data-resource="{esc(name)}" aria-label="{esc(hint)}" href="{esc(url)}" target="_blank" rel="{rel}">{caption}</a>')
                 if ad:

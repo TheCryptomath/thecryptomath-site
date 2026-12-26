@@ -59,7 +59,8 @@
     "en": [
       "Read charts and set alerts, for crypto and traditional markets.",
       "The free plan is limited to two indicators per chart and shows ads."
-    ]
+    ],
+    "official_url": "https://www.tradingview.com/"
   },
   "CoinGlass": {
     "affiliate": false,
@@ -190,7 +191,9 @@
     "en": [
       "Keep your keys offline on a dedicated device.",
       "Part of its code isn’t public. A vendor leaked customer data in January 2026."
-    ]
+    ],
+    "official_url": "https://shop.ledger.com/",
+    "fr_official_url": "https://shop.ledger.com/fr"
   },
   "Revoke.cash": {
     "affiliate": false,
@@ -233,7 +236,8 @@
       "Spend crypto using a payment card. It’s my primary card for everyday purchases.",
       "In Borrow Mode, you borrow against your assets, with interest and liquidation risk."
     ],
-    "tutorial": "https://www.youtube.com/watch?v=6QkkrwEf5QQ"
+    "tutorial": "https://www.youtube.com/watch?v=6QkkrwEf5QQ",
+    "official_url": "https://www.ether.fi/"
   },
   "Bitrefill": {
     "affiliate": false,
@@ -275,7 +279,8 @@
     "en": [
       "Trade perpetual contracts onchain. For advanced users only.",
       "Leverage can lead to liquidation and the loss of your entire margin. By its own terms of use, the platform isn’t licensed by any authority."
-    ]
+    ],
+    "official_url": "https://app.hyperliquid.xyz/"
   },
   "fr": {
     "title": "Ressources crypto, 17 outils classés par usage | The Cryptomath",
