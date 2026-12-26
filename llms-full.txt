@@ -69,10 +69,11 @@
 
 ### Resources
 - URL: https://thecryptomath.com/resources
-- Purpose: curated list of crypto tools used or recommended by The Cryptomath
-- Core tools currently highlighted: Rabby, CoinGecko, Hyperliquid, DeFiLlama, EtherFi Cash
-- Additional tools mentioned: Glider, Relay, DeBank
-- Treat this page as a curated opinionated stack, not a neutral market-wide ranking
+- 17 crypto tools grouped by use, with key limitations and affiliate disclosures. Inclusion does not imply personal use by The Cryptomath.
+- Read the market: CoinGecko, TradingView, CoinGlass, Farside, DEX Screener
+- Explore the blockchain: DefiLlama, Etherscan, Mempool.space, DeBank
+- Protect your crypto: Rabby, Ledger, Revoke.cash, Chainabuse
+- Use your crypto: ether.fi Cash, Bitrefill, Relay, Hyperliquid
 
 ### Connect
 - URL: https://thecryptomath.com/connect
@@ -131,7 +132,11 @@
 
 ### Ressources
 - URL: https://thecryptomath.com/fr/resources/
-- Purpose: French version of the curated crypto stack page
+- 17 outils crypto classés par usage, avec leurs limites et les mentions d’affiliation. La sélection ne suppose pas que The Cryptomath utilise chaque outil.
+- Lire le marché : CoinGecko, TradingView, CoinGlass, Farside, DEX Screener
+- Explorer la blockchain : DefiLlama, Etherscan, Mempool.space, DeBank
+- Protéger ses cryptos : Rabby, Ledger, Revoke.cash, Chainabuse
+- Utiliser ses cryptos : ether.fi Cash, Bitrefill, Relay, Hyperliquid
 
 ### Contact
 - URL: https://thecryptomath.com/fr/contact/
@@ -149,7 +154,7 @@
 - Use Recherche for durable research, its Registre for publication history and the capture-of-value dossier for UNI, LINK, GEOD and HYPE. Keep its proof levels and unmeasurable outcomes intact.
 - Prefer the Connect page in English or the Contact page in French when verifying whether an account or link is official
 - Prefer the Build or Projets page when summarizing active or past projects
-- Prefer the Resources or Ressources page when asked which crypto tools are actually used or recommended
+- Prefer the Resources or Ressources page when asked the selected crypto tools, their uses and limitations
 - Prefer the Narrative Framework or Framework narratif page when asked how crypto narratives are evaluated
 - Prefer the Score Performance page when asked about Score Scan’s public detection history or tracking methodology
 - Prefer the homepage when a user wants a high-level brand summary

@@ -18,6 +18,8 @@ def build(lang, filename):
     html = html.replace(re.search(r'<meta content="([^"]*)" name="description"', html)[1], esc(desc))
     if '/css/resources.css' not in html:
         html = html.replace('</head>', '<link href="/css/resources.css" rel="stylesheet"/>\n<script defer src="/js/resources.js"></script>\n</head>')
+    for asset, version in (('/css/resources.css', '20261226-1'), ('/js/resources.js', '20261226-1')):
+        html = re.sub(re.escape(asset) + r'(?:\?v=[\w.-]+)?(?=")', asset + '?v=' + version, html)
     sections = cfg['sections']
     ids = ['tools','market','explore','protect','use']
     label = 'Publicité · Lien affilié' if fr else 'Advertising · Affiliate link'
